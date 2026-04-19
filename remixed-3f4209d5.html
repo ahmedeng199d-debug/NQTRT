@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NQTRT — Professional Trading Journal</title>
+
+<!-- PWA Meta Tags -->
+<meta name="application-name" content="NQTRT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NQTRT">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ef233c">
+<meta name="msapplication-TileColor" content="#0a0a0a">
+<meta name="description" content="Professional Forex & Crypto Trading Journal with AI Coach, ICT Concepts, and Smart Analytics">
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Icons -->
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+<!-- iOS Splash safe area -->
+<style>
+  body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  #sidebar { padding-top: env(safe-area-inset-top); }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════
+   CSS VARIABLES
+══════════════════════════════════ */
+:root{
+  --bg:#0a0a0a; --sb:#111114; --card:#16161a; --card2:#1e1e24; --border:#25252d;
+  --t1:#f0f0f5; --t2:#7a7a8c; --t3:#3a3a48;
+  --red:#ef233c; --red2:#c81d32; --redbg:rgba(239,35,60,.1); --redborder:rgba(239,35,60,.25);
+  --grn:#06d6a0; --grn2:#04a87e; --grnbg:rgba(6,214,160,.1); --grnborder:rgba(6,214,160,.25);
+  --blue:#4361ee; --bluebg:rgba(67,97,238,.1);
+  --gold:#ffd60a; --goldbg:rgba(255,214,10,.1);
+  --purple:#7209b7; --purplebg:rgba(114,9,183,.1);
+  --cyan:#4cc9f0; --cyanbg:rgba(76,201,240,.1);
+  --orange:#f77f00; --orangebg:rgba(247,127,0,.1);
+  --sb-w:220px; --top-h:56px;
+  --radius:10px; --radius-sm:7px;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+body.light{
+  --bg:#f5f5f7; --sb:#ffffff; --card:#ffffff; --card2:#f0f0f5; --border:#e0e0ea;
+  --t1:#0a0a0f; --t2:#60607a; --t3:#b0b0c0; --shadow:0 4px 24px rgba(0,0,0,.08);
+}
+
+/* ══════════════════════════════════
+   RESET & BASE
+══════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);display:flex;font-size:13px;transition:background .25s,color .25s;}
+body.rtl{font-family:'Tajawal',sans-serif;}
+input,select,textarea,button{font-family:inherit;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* ══════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes slideRight{from{transform:translateX(-8px);opacity:0}to{transform:translateX(0);opacity:1}}
+.au{opacity:0;animation:fadeUp .45s cubic-bezier(.16,1,.3,1) forwards;}
+.d1{animation-delay:.04s}.d2{animation-delay:.08s}.d3{animation-delay:.12s}
+.d4{animation-delay:.16s}.d5{animation-delay:.20s}.d6{animation-delay:.24s}
+
+/* ══════════════════════════════════
+   LAYOUT
+══════════════════════════════════ */
+#app{display:flex;height:100vh;width:100vw;overflow:hidden;}
+
+/* ══════════════════════════════════
+   SIDEBAR
+══════════════════════════════════ */
+#sidebar{width:var(--sb-w);min-width:var(--sb-w);height:100vh;background:var(--sb);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:background .25s,border-color .25s;}
+body.rtl #sidebar{border-right:none;border-left:1px solid var(--border);}
+
+.sb-brand{padding:18px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);}
+.nt-logo{width:36px;height:36px;border-radius:9px;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;overflow:hidden;}
+.nt-logo::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);}
+.nt-logo span{font-weight:800;font-size:.85rem;color:#fff;letter-spacing:-.5px;position:relative;z-index:1;}
+.sb-brand-name{font-weight:800;font-size:1rem;letter-spacing:.5px;}
+.sb-brand-sub{font-size:.5rem;color:var(--t2);letter-spacing:1.5px;text-transform:uppercase;font-family:'JetBrains Mono',monospace;}
+
+.sb-section{padding:8px 10px;}
+.sb-section-label{font-size:.52rem;font-weight:700;color:var(--t3);letter-spacing:2px;text-transform:uppercase;padding:6px 8px 4px;font-family:'JetBrains Mono',monospace;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;color:var(--t2);font-size:.78rem;font-weight:600;transition:all .18s;position:relative;overflow:hidden;user-select:none;}
+.nav-item:hover{background:var(--card2);color:var(--t1);}
+.nav-item.active{background:var(--red);color:#fff;}
+.nav-item.active .nav-icon{opacity:1;}
+.nav-icon{font-size:.95rem;width:18px;text-align:center;flex-shrink:0;opacity:.7;}
+.nav-badge{margin-left:auto;padding:1px 6px;border-radius:10px;font-size:.55rem;font-weight:700;background:var(--redbg);color:var(--red);}
+body.rtl .nav-badge{margin-left:0;margin-right:auto;}
+
+.sb-bottom{margin-top:auto;padding:10px;border-top:1px solid var(--border);}
+.sb-pill{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;color:var(--t2);font-size:.76rem;font-weight:600;transition:all .18s;user-select:none;}
+.sb-pill:hover{background:var(--card2);color:var(--t1);}
+.sb-pill-icon{font-size:.9rem;width:18px;text-align:center;}
+
+.prof-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;border:1px solid var(--border);background:var(--card2);margin:4px 0;transition:all .18s;}
+.prof-chip:hover{border-color:var(--red);}
+.prof-avatar{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--red),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.68rem;color:#fff;flex-shrink:0;}
+.prof-info{flex:1;min-width:0;}
+.prof-name{font-size:.73rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prof-cap{font-size:.58rem;color:var(--t2);font-family:'JetBrains Mono',monospace;}
+
+/* ══════════════════════════════════
+   MAIN AREA
+══════════════════════════════════ */
+#main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+
+/* ══════════════════════════════════
+   TOPBAR
+══════════════════════════════════ */
+#topbar{height:var(--top-h);background:var(--sb);border-bottom:1px solid var(--border);display:flex;align-items:stretch;flex-shrink:0;transition:background .25s,border-color .25s;}
+.tb-stat-chips{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;}
+.tb-stat-chips::-webkit-scrollbar{display:none;}
+.tb-chip{display:flex;flex-direction:column;justify-content:center;padding:0 18px;border-right:1px solid var(--border);white-space:nowrap;min-width:130px;}
+body.rtl .tb-chip{border-right:none;border-left:1px solid var(--border);}
+.tb-chip-label{font-size:.5rem;color:var(--t2);letter-spacing:1.5px;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:2px;display:flex;align-items:center;gap:4px;}
+.tb-chip-val{font-family:'JetBrains Mono',monospace;font-size:.98rem;font-weight:700;}
+.tb-chip-sub{font-size:.52rem;color:var(--t2);}
+.tb-right{display:flex;align-items:center;gap:8px;padding:0 16px;margin-left:auto;}
+body.rtl .tb-right{margin-left:0;margin-right:auto;}
+
+/* ══════════════════════════════════
+   CONTENT
+══════════════════════════════════ */
+#content{flex:1;overflow-y:auto;background:var(--bg);transition:background .25s;}
+.page{display:none;padding:20px;}
+.page.active{display:block;}
+.page-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.page-title{font-size:1.15rem;font-weight:800;letter-spacing:-.3px;}
+
+/* ══════════════════════════════════
+   BUTTONS
+══════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;color:var(--t2);font-size:.72rem;font-weight:600;cursor:pointer;transition:all .18s;white-space:nowrap;position:relative;overflow:hidden;}
+.btn:hover{background:var(--card2);color:var(--t1);}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red);}
+.btn.red:hover{background:var(--red2);}
+.btn.grn{background:var(--grn);color:#000;border-color:var(--grn);}
+.btn.sm{padding:4px 10px;font-size:.65rem;}
+.btn.icon-only{padding:6px;width:30px;height:30px;justify-content:center;}
+
+/* ══════════════════════════════════
+   CARDS
+══════════════════════════════════ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:background .25s,border-color .25s;}
+.card-hdr{padding:11px 15px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.card-hdr-title{font-size:.68rem;font-weight:700;color:var(--t2);letter-spacing:.5px;display:flex;align-items:center;gap:6px;}
+.card-body{padding:15px;}
+
+/* ══════════════════════════════════
+   DASHBOARD
+══════════════════════════════════ */
+.dash-layout{display:grid;grid-template-columns:1fr 290px;gap:14px;height:calc(100vh - var(--top-h) - 40px);}
+.dash-left{display:flex;flex-direction:column;gap:12px;overflow:hidden;}
+.dash-right{overflow-y:auto;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;}
+.dash-right::-webkit-scrollbar{display:none;}
+
+/* Stat Row */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;transition:all .2s;cursor:default;}
+.stat-card:hover{border-color:var(--t3);}
+.stat-card-label{font-size:.52rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:1.5px;font-family:'JetBrains Mono',monospace;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+body.rtl .stat-card-label{font-family:'Tajawal',sans-serif;font-size:.62rem;letter-spacing:0;}
+.stat-card-val{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;}
+.stat-card-sub{font-size:.56rem;color:var(--t2);margin-top:3px;}
+
+/* Calendar */
+.cal-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;flex:1;display:flex;flex-direction:column;}
+.cal-hdr{padding:11px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.cal-nav{display:flex;align-items:center;gap:10px;}
+.cal-month-title{font-size:1rem;font-weight:800;}
+.cal-arr{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.88rem;transition:all .18s;}
+.cal-arr:hover{background:var(--card2);color:var(--t1);}
+.cal-days-hdr{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--border);flex-shrink:0;}
+.cal-day-name{padding:6px;text-align:center;font-size:.56rem;font-family:'JetBrains Mono',monospace;color:var(--t3);font-weight:700;letter-spacing:.5px;}
+.cal-body{display:flex;flex:1;overflow:hidden;}
+.cal-cells{flex:1;display:grid;grid-template-columns:repeat(7,1fr);align-content:start;}
+.cal-cell{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:5px 6px;min-height:62px;cursor:pointer;transition:background .15s;position:relative;}
+.cal-cell:hover{background:var(--card2);}
+.cal-cell.today{background:var(--redbg);}
+.cal-cell.today .cal-date{background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;}
+.cal-cell.other .cal-date{color:var(--t3);}
+.cal-date{font-size:.65rem;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--t2);margin-bottom:3px;}
+.cal-pnl{font-size:.6rem;font-family:'JetBrains Mono',monospace;font-weight:700;}
+.cal-dots{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px;}
+.cal-dot{width:5px;height:5px;border-radius:50%;}
+.cal-wk{width:88px;border-left:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;scrollbar-width:none;}
+body.rtl .cal-wk{border-left:none;border-right:1px solid var(--border);}
+.cal-wk-row{padding:7px 10px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.cal-wk-lbl{font-size:.5rem;color:var(--t3);font-family:'JetBrains Mono',monospace;margin-bottom:2px;}
+.cal-wk-pnl{font-size:.68rem;font-family:'JetBrains Mono',monospace;font-weight:700;}
+.cal-wk-sub{font-size:.5rem;color:var(--t3);}
+
+/* Mini charts */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex-shrink:0;}
+.mini-chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;height:120px;position:relative;overflow:hidden;}
+.mini-chart-title{font-size:.58rem;font-weight:700;color:var(--t2);letter-spacing:.5px;margin-bottom:8px;}
+
+/* Right widgets */
+.widget{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.widget-hdr{padding:10px 13px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.widget-title{font-size:.65rem;font-weight:700;color:var(--t2);letter-spacing:.5px;}
+.score-arc-wrap{display:flex;flex-direction:column;align-items:center;padding:12px;}
+.score-num{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;line-height:1;}
+.score-label{font-size:.55rem;color:var(--t2);margin-top:3px;}
+.score-bar{height:5px;background:var(--border);border-radius:3px;margin:8px 13px 4px;overflow:hidden;}
+.score-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--grn));transition:width .8s;}
+.score-details{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 13px 12px;}
+.score-detail-item{background:var(--card2);border-radius:6px;padding:6px 8px;}
+.sdi-label{font-size:.46rem;color:var(--t2);font-family:'JetBrains Mono',monospace;letter-spacing:.5px;margin-bottom:2px;}
+.sdi-val{font-size:.75rem;font-weight:700;font-family:'JetBrains Mono',monospace;}
+
+/* Fear & Greed */
+.fg-wrap{padding:12px 13px;}
+.fg-gradient-bar{height:7px;border-radius:4px;background:linear-gradient(90deg,#ef233c,#f77f00,#ffd60a,#06d6a0);position:relative;margin:8px 0;}
+.fg-needle{position:absolute;top:-4px;width:15px;height:15px;border-radius:50%;border:2px solid var(--card);transform:translateX(-50%);transition:left .6s cubic-bezier(.16,1,.3,1);}
+.fg-labels{display:flex;justify-content:space-between;font-size:.5rem;color:var(--t3);font-family:'JetBrains Mono',monospace;}
+.fg-value-big{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;text-align:center;margin-top:6px;}
+.fg-sentiment{font-size:.6rem;color:var(--t2);text-align:center;}
+
+/* Market */
+.mkt-row{display:flex;justify-content:space-between;align-items:center;padding:8px 13px;border-bottom:1px solid var(--border);}
+.mkt-row:last-child{border-bottom:none;}
+.mkt-sym{font-size:.72rem;font-weight:700;}
+.mkt-name{font-size:.55rem;color:var(--t2);}
+.mkt-price{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;text-align:right;}
+.mkt-chg{font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;text-align:right;}
+.pos{color:var(--grn)}.neg{color:var(--red)}
+
+/* Recent */
+.recent-row{display:flex;justify-content:space-between;align-items:center;padding:8px 13px;border-bottom:1px solid var(--border);}
+.recent-row:last-child{border-bottom:none;}
+
+/* ══════════════════════════════════
+   TRADE LOG
+══════════════════════════════════ */
+.log-stats-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px;}
+.prog-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.prog-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.prog-hdr{display:flex;justify-content:space-between;font-size:.58rem;color:var(--t2);margin-bottom:5px;font-weight:600;}
+.prog-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:4px;}
+.prog-fill{height:100%;border-radius:2px;transition:width .7s;}
+.prog-meta{display:flex;justify-content:space-between;font-size:.55rem;font-family:'JetBrains Mono',monospace;color:var(--t2);}
+.tbl-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.tbl-toolbar{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.filter-pills{display:flex;gap:4px;flex-wrap:wrap;}
+.fpill{padding:4px 12px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--t2);font-size:.62rem;font-weight:600;cursor:pointer;transition:all .18s;}
+.fpill:hover{background:var(--card2);color:var(--t1);}
+.fpill.on{background:var(--red);color:#fff;border-color:var(--red);}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{padding:8px 12px;font-size:.52rem;font-family:'JetBrains Mono',monospace;color:var(--t2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;font-weight:700;letter-spacing:.8px;background:var(--card2);}
+body.rtl th{text-align:right;}
+td{padding:9px 12px;font-size:.75rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.015);}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:.56rem;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.3px;}
+.b-long{background:var(--grnbg);color:var(--grn);border:1px solid var(--grnborder);}
+.b-short{background:var(--redbg);color:var(--red);border:1px solid var(--redborder);}
+.b-win{background:var(--grnbg);color:var(--grn);}
+.b-loss{background:var(--redbg);color:var(--red);}
+.b-open{background:var(--cyanbg);color:var(--cyan);}
+.b-be{background:var(--goldbg);color:var(--gold);}
+.b-forex{background:var(--bluebg);color:var(--blue);}
+.b-crypto{background:var(--purplebg);color:var(--purple);}
+.ppos{color:var(--grn);font-family:'JetBrains Mono',monospace;font-weight:700;}
+.pneg{color:var(--red);font-family:'JetBrains Mono',monospace;font-weight:700;}
+.del-btn{background:transparent;border:1px solid transparent;color:var(--t3);padding:3px 7px;border-radius:4px;cursor:pointer;font-size:.65rem;transition:all .18s;}
+.del-btn:hover{border-color:var(--red);color:var(--red);}
+
+/* ══════════════════════════════════
+   ADD TRADE FORM
+══════════════════════════════════ */
+.form-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+.form-section{margin-bottom:18px;}
+.form-section-title{font-size:.58rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:1.5px;font-family:'JetBrains Mono',monospace;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;}
+body.rtl .form-section-title{font-family:'Tajawal',sans-serif;font-size:.7rem;letter-spacing:0;}
+.fg{display:grid;gap:10px;}
+.fg2{grid-template-columns:1fr 1fr;}
+.fg3{grid-template-columns:1fr 1fr 1fr;}
+.fg4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.fg5{grid-template-columns:1fr 1fr 1fr 1fr 1fr;}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field label{font-size:.52rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace;}
+body.rtl .field label{font-family:'Tajawal',sans-serif;font-size:.65rem;letter-spacing:0;}
+.field input,.field select,.field textarea{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:7px 10px;color:var(--t1);font-size:.78rem;transition:border-color .18s,background .18s;outline:none;width:100%;}
+body.rtl .field input,body.rtl .field select,body.rtl .field textarea{font-family:'Tajawal',sans-serif;font-size:.85rem;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);background:var(--card);}
+.field select option{background:var(--card2);}
+.field textarea{resize:vertical;min-height:60px;font-family:'Inter',sans-serif;line-height:1.5;}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
+.dir-toggle{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;}
+.dir-btn{padding:8px;border:none;font-weight:700;font-size:.72rem;cursor:pointer;transition:all .2s;background:var(--card2);color:var(--t2);font-family:'Inter',sans-serif;}
+.dir-btn.long.on{background:var(--grn);color:#000;}
+.dir-btn.short.on{background:var(--red);color:#fff;}
+
+/* ICT / Indicator Tags */
+.indicator-grid{display:flex;flex-wrap:wrap;gap:5px;}
+.ind-tag{padding:4px 10px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--t2);font-size:.62rem;font-weight:600;cursor:pointer;transition:all .18s;}
+.ind-tag:hover{border-color:var(--t2);color:var(--t1);}
+.ind-tag.sel{border-color:var(--red);background:var(--redbg);color:var(--red);}
+.ind-tag.ict.sel{border-color:var(--purple);background:var(--purplebg);color:var(--purple);}
+.ind-tag.classic.sel{border-color:var(--blue);background:var(--bluebg);color:var(--blue);}
+
+/* Lot Box */
+.lot-result{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);border-left:3px solid var(--red);padding:10px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+body.rtl .lot-result{border-left:none;border-right:3px solid var(--red);}
+.lot-item-l{font-size:.47rem;color:var(--t2);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px;}
+body.rtl .lot-item-l{font-family:'Tajawal',sans-serif;font-size:.6rem;letter-spacing:0;}
+.lot-item-v{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;}
+.lot-item-v.ok{color:var(--grn)}.lot-item-v.bad{color:var(--red)}.lot-item-v.warn{color:var(--gold)}
+
+.submit-btn{width:100%;padding:11px;background:var(--red);color:#fff;border:none;border-radius:var(--radius-sm);font-weight:700;font-size:.85rem;cursor:pointer;letter-spacing:1px;transition:background .18s;font-family:'Inter',sans-serif;position:relative;overflow:hidden;}
+.submit-btn:hover{background:var(--red2);}
+
+/* ══════════════════════════════════
+   NOTEBOOK
+══════════════════════════════════ */
+.nb-layout{display:grid;grid-template-columns:240px 1fr;gap:12px;height:calc(100vh - var(--top-h) - 40px);}
+.nb-list-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;}
+.nb-list-hdr{padding:10px 12px;border-bottom:1px solid var(--border);}
+.nb-search{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 10px;color:var(--t1);font-size:.75rem;outline:none;transition:border-color .18s;}
+.nb-search:focus{border-color:var(--red);}
+.nb-list-body{flex:1;overflow-y:auto;scrollbar-width:none;}
+.nb-list-body::-webkit-scrollbar{display:none;}
+.nb-item{padding:11px 13px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.nb-item:hover{background:var(--card2);}
+.nb-item.sel{border-left:3px solid var(--red);background:var(--redbg);}
+body.rtl .nb-item.sel{border-left:none;border-right:3px solid var(--red);}
+.nb-item-date{font-size:.57rem;color:var(--t2);font-family:'JetBrains Mono',monospace;margin-bottom:2px;}
+.nb-item-title{font-size:.76rem;font-weight:700;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nb-tags{display:flex;flex-wrap:wrap;gap:3px;}
+.nb-tag{padding:1px 6px;border-radius:10px;font-size:.52rem;font-weight:600;background:var(--card2);color:var(--t2);}
+.nb-editor-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;}
+.nb-editor-hdr{padding:11px 15px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center;}
+.nb-editor-title{background:transparent;border:none;outline:none;font-size:.95rem;font-weight:700;color:var(--t1);font-family:'Inter',sans-serif;flex:1;min-width:0;}
+body.rtl .nb-editor-title{font-family:'Tajawal',sans-serif;}
+.nb-editor-tags-input{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px 8px;color:var(--t1);font-size:.62rem;outline:none;width:140px;transition:border-color .18s;}
+.nb-editor-tags-input:focus{border-color:var(--red);}
+.nb-body{flex:1;padding:15px;overflow-y:auto;}
+.nb-textarea{width:100%;height:100%;min-height:300px;background:transparent;border:none;outline:none;resize:none;color:var(--t1);font-family:'Inter',sans-serif;font-size:.82rem;line-height:1.7;}
+body.rtl .nb-textarea{font-family:'Tajawal',sans-serif;}
+.nb-footer{padding:9px 15px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.nb-day-pnl{padding:3px 9px;border-radius:6px;font-size:.62rem;font-weight:700;font-family:'JetBrains Mono',monospace;}
+
+/* ══════════════════════════════════
+   AI CHAT
+══════════════════════════════════ */
+.ai-layout{display:grid;grid-template-columns:1fr 280px;gap:12px;height:calc(100vh - var(--top-h) - 40px);}
+.chat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;}
+.chat-hdr{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.ai-avatar{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--red),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.chat-name{font-weight:700;font-size:.9rem;}
+.chat-sub{font-size:.58rem;color:var(--t2);}
+.online-dot{width:7px;height:7px;border-radius:50%;background:var(--grn);margin-left:auto;box-shadow:0 0 6px var(--grn);}
+body.rtl .online-dot{margin-left:0;margin-right:auto;}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;}
+.msg{display:flex;gap:8px;animation:fadeIn .3s ease;}
+.msg.user{flex-direction:row-reverse;}
+.msg-av{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;}
+.msg-av.ai{background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;}
+.msg-av.user{background:var(--card2);color:var(--t1);}
+.msg-bubble{max-width:80%;padding:9px 13px;border-radius:11px;font-size:.78rem;line-height:1.55;}
+.msg-bubble.ai{background:var(--card2);color:var(--t1);border-radius:2px 11px 11px 11px;}
+.msg-bubble.user{background:var(--red);color:#fff;border-radius:11px 2px 11px 11px;}
+.chat-input-wrap{padding:11px 14px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end;}
+.chat-input{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;color:var(--t1);font-family:'Inter',sans-serif;font-size:.78rem;outline:none;resize:none;transition:border-color .18s;max-height:100px;}
+body.rtl .chat-input{font-family:'Tajawal',sans-serif;}
+.chat-input:focus{border-color:var(--red);}
+.send-btn{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--red);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .18s;flex-shrink:0;font-size:.9rem;}
+.send-btn:hover{background:var(--red2);}
+.typing-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--t2);animation:pulse 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+.presets-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;}
+.presets-body{flex:1;padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;scrollbar-width:none;}
+.preset-btn{padding:9px 12px;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);text-align:left;cursor:pointer;font-size:.72rem;font-weight:600;color:var(--t1);transition:all .18s;position:relative;overflow:hidden;line-height:1.4;}
+body.rtl .preset-btn{text-align:right;}
+.preset-btn:hover{border-color:var(--red);background:var(--redbg);}
+.preset-icon{display:block;font-size:.95rem;margin-bottom:3px;}
+
+/* ══════════════════════════════════
+   ACCOUNTS
+══════════════════════════════════ */
+.accs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;}
+.acc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.acc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background .2s;}
+.acc-card:hover{border-color:var(--t2);}
+.acc-card.active::before{background:var(--red);}
+.acc-card.active{border-color:var(--redborder);}
+.acc-active-badge{position:absolute;top:10px;right:12px;font-size:.48rem;font-family:'JetBrains Mono',monospace;color:var(--red);letter-spacing:1.5px;font-weight:700;}
+body.rtl .acc-active-badge{right:auto;left:12px;}
+.acc-name{font-size:.9rem;font-weight:800;margin-bottom:2px;}
+.acc-type-badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:.52rem;font-weight:700;margin-bottom:10px;}
+.acc-cap{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--grn);margin-bottom:10px;}
+.acc-limits{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px;}
+.acc-lim{background:var(--card2);border-radius:6px;padding:6px 8px;}
+.acc-lim-l{font-size:.47rem;color:var(--t2);font-family:'JetBrains Mono',monospace;letter-spacing:.5px;text-transform:uppercase;margin-bottom:1px;}
+.acc-lim-v{font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;}
+.acc-actions{display:flex;gap:6px;}
+
+/* ══════════════════════════════════
+   WARN BAR
+══════════════════════════════════ */
+.warn-bar{display:none;align-items:center;gap:8px;padding:8px 13px;border-radius:var(--radius-sm);border:1px solid var(--redborder);background:var(--redbg);color:var(--red);font-size:.7rem;font-weight:600;margin-bottom:12px;}
+.warn-bar.on{display:flex;}
+
+/* ══════════════════════════════════
+   MODAL
+══════════════════════════════════ */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;display:none;align-items:center;justify-content:center;backdrop-filter:blur(5px);}
+.modal-ov.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;width:420px;max-width:95vw;position:relative;animation:modalIn .25s cubic-bezier(.16,1,.3,1);}
+.modal::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);border-radius:12px 12px 0 0;}
+.modal-title{font-size:1rem;font-weight:800;margin-bottom:2px;}
+.modal-sub{font-size:.6rem;color:var(--t2);margin-bottom:18px;font-family:'JetBrains Mono',monospace;}
+.m-close{position:absolute;top:13px;right:13px;background:transparent;border:none;color:var(--t2);font-size:1rem;cursor:pointer;transition:color .18s;}
+body.rtl .m-close{right:auto;left:13px;}
+.m-close:hover{color:var(--red);}
+.m-field{display:flex;flex-direction:column;gap:4px;margin-bottom:11px;}
+.m-label{font-size:.52rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace;}
+.m-input{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:7px 10px;color:var(--t1);font-size:.8rem;outline:none;transition:border-color .18s;width:100%;}
+.m-input:focus{border-color:var(--red);}
+.m-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+.mbtn{padding:9px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;color:var(--t2);font-weight:600;font-size:.72rem;cursor:pointer;transition:all .18s;}
+.mbtn.cf{background:var(--red);color:#fff;border-color:var(--red);}
+.mbtn:hover:not(.cf){background:var(--card2);color:var(--t1);}
+.mbtn.cf:hover{background:var(--red2);}
+.mbtn.danger{color:var(--red);border-color:var(--redborder);}
+.mbtn.danger:hover{background:var(--redbg);}
+
+/* ══════════════════════════════════
+   RIPPLE
+══════════════════════════════════ */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.15);transform:scale(0);animation:rippleAnim .55s linear;pointer-events:none;z-index:0;}
+
+/* ══════════════════════════════════
+   MISC
+══════════════════════════════════ */
+.empty-state{text-align:center;padding:40px 20px;color:var(--t2);font-size:.76rem;}
+.empty-state-icon{font-size:2rem;margin-bottom:8px;}
+.divider{height:1px;background:var(--border);margin:12px 0;}
+.tag-chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.58rem;font-weight:600;}
+
+@media(max-width:960px){
+  #sidebar{display:none;}
+  .dash-layout,.ai-layout,.nb-layout{grid-template-columns:1fr;}
+  .dash-right,.presets-card{display:none;}
+  .log-stats-row{grid-template-columns:repeat(3,1fr);}
+  .fg4,.fg5{grid-template-columns:repeat(2,1fr);}
+  .fg3{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ████ MODAL ████ -->
+<div class="modal-ov" id="modal-ov" onclick="if(event.target===this)closeModal()">
+  <div class="modal"><button class="m-close" onclick="closeModal()">✕</button><div id="modal-body"></div></div>
+</div>
+
+<!-- ████ SIDEBAR ████ -->
+<div id="sidebar">
+  <div class="sb-brand">
+    <div class="nt-logo"><span>NT</span></div>
+    <div><div class="sb-brand-name">NQTRT</div><div class="sb-brand-sub" id="sb-sub">Trading Journal</div></div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label" id="sb-menu-lbl">MENU</div>
+    <nav id="sb-nav"></nav>
+  </div>
+  <div class="sb-bottom">
+    <div class="prof-chip" onclick="openModal('switch-profile')">
+      <div class="prof-avatar" id="prof-av">A</div>
+      <div class="prof-info">
+        <div class="prof-name" id="prof-chip-name">Main Account</div>
+        <div class="prof-cap" id="prof-chip-cap">$25,000</div>
+      </div>
+    </div>
+    <div class="sb-pill" onclick="toggleTheme()" id="theme-pill"><span class="sb-pill-icon">☀️</span><span id="theme-lbl">Light Mode</span></div>
+    <div class="sb-pill" onclick="toggleLang()"><span class="sb-pill-icon">🌐</span><span id="lang-lbl">عربي</span></div>
+  </div>
+</div>
+
+<!-- ████ MAIN ████ -->
+<div id="main">
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <div class="tb-stat-chips" id="tb-chips"></div>
+    <div class="tb-right">
+      <button class="btn" onclick="openModal('switch-profile')">⚙ <span id="tb-settings">Settings</span></button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div class="page active" id="page-dashboard">
+      <div class="warn-bar" id="warn-d"><span>⚡</span><span id="warn-d-t"></span></div>
+      <div class="dash-layout">
+        <div class="dash-left">
+          <div class="stat-row au d1" id="dash-stat-row"></div>
+          <!-- Calendar -->
+          <div class="cal-card au d2">
+            <div class="cal-hdr">
+              <div class="cal-nav">
+                <button class="cal-arr" onclick="chMo(-1)">‹</button>
+                <span class="cal-month-title" id="cal-title"></span>
+                <button class="cal-arr" onclick="chMo(1)">›</button>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="btn red" onclick="goTo('addtrade')">＋ <span id="lbl-add">Add Trade</span></button>
+                <select class="btn" id="cal-filter" onchange="renderCal()" style="padding:6px 10px;">
+                  <option value="all">All Trades</option><option value="win">Wins</option><option value="loss">Losses</option>
+                </select>
+              </div>
+            </div>
+            <div class="cal-days-hdr" id="cal-days-hdr"></div>
+            <div class="cal-body">
+              <div class="cal-cells" id="cal-cells"></div>
+              <div class="cal-wk" id="cal-wk"></div>
+            </div>
+          </div>
+          <!-- Mini Charts -->
+          <div class="charts-row au d3">
+            <div class="mini-chart-card">
+              <div class="mini-chart-title" id="lbl-equity">Equity Curve</div>
+              <svg id="equity-svg" width="100%" height="80" style="display:block;overflow:visible;"></svg>
+            </div>
+            <div class="mini-chart-card">
+              <div class="mini-chart-title" id="lbl-dist">P&L by Day</div>
+              <div id="dist-bars" style="display:flex;gap:2px;align-items:flex-end;height:75px;padding-top:5px;"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Right Side -->
+        <div class="dash-right">
+          <!-- Today widget -->
+          <div class="widget au d1">
+            <div class="widget-hdr"><span class="widget-title" id="lbl-today">Today</span><span style="font-size:.6rem;color:var(--t2);" id="today-weekday"></span></div>
+            <div style="padding:12px 13px;">
+              <div style="font-size:1.6rem;font-weight:800;line-height:1;" id="today-big"></div>
+              <div style="font-size:.58rem;color:var(--t2);margin-bottom:9px;" id="today-sub"></div>
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;" id="mini-cal"></div>
+            </div>
+          </div>
+          <!-- Score -->
+          <div class="widget au d2">
+            <div class="widget-hdr">
+              <span class="widget-title" id="lbl-score">NQTRT Score</span>
+              <select id="score-sel" onchange="renderScore()" style="background:var(--card2);border:1px solid var(--border);color:var(--t2);font-size:.58rem;padding:2px 6px;border-radius:4px;outline:none;max-width:110px;"></select>
+            </div>
+            <div class="score-arc-wrap">
+              <div class="score-num" id="score-val">0</div>
+              <div class="score-label" id="score-sublbl">/ 100</div>
+            </div>
+            <div class="score-bar"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+            <div style="display:flex;justify-content:space-between;padding:0 13px 5px;font-size:.46rem;color:var(--t3);font-family:'JetBrains Mono',monospace;"><span>0</span><span>50</span><span>100</span></div>
+            <div class="score-details" id="score-details"></div>
+          </div>
+          <!-- Fear & Greed -->
+          <div class="widget au d3">
+            <div class="widget-hdr"><span class="widget-title" id="lbl-fg">Fear & Greed</span><span style="font-size:.58rem;color:var(--t2);" id="fg-date"></span></div>
+            <div class="fg-wrap">
+              <div class="fg-labels"><span id="fg-fear-l">Fear</span><span id="fg-greed-l">Greed</span></div>
+              <div class="fg-gradient-bar"><div class="fg-needle" id="fg-needle" style="left:61%;background:var(--gold);"></div></div>
+              <div class="fg-value-big" id="fg-val" style="color:var(--gold)">61</div>
+              <div class="fg-sentiment" id="fg-sent">Greed</div>
+            </div>
+          </div>
+          <!-- Market Prices -->
+          <div class="widget au d4">
+            <div class="widget-hdr"><span class="widget-title" id="lbl-mkt">Market Prices</span><span style="font-size:.52rem;color:var(--t2);">Live</span></div>
+            <div id="mkt-body"></div>
+          </div>
+          <!-- Recent -->
+          <div class="widget au d5">
+            <div class="widget-hdr"><span class="widget-title" id="lbl-recent">Recent Trades</span></div>
+            <div id="recent-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TRADE LOG ══ -->
+    <div class="page" id="page-log">
+      <div class="page-hdr au d1">
+        <div class="page-title" id="lbl-log-title">Trade Log</div>
+        <button class="btn red" onclick="goTo('addtrade')">＋ <span id="lbl-log-add">Add Trade</span></button>
+      </div>
+      <div class="warn-bar" id="warn-l"><span>⚡</span><span id="warn-l-t"></span></div>
+      <div class="log-stats-row au d2" id="log-stats"></div>
+      <div class="prog-row au d3">
+        <div class="prog-card">
+          <div class="prog-hdr"><span id="lbl-dl">Daily Limit</span><span id="dl-pct">0%</span></div>
+          <div class="prog-track"><div class="prog-fill" id="dl-fill" style="width:0%;background:var(--grn)"></div></div>
+          <div class="prog-meta"><span id="dl-used"></span><span id="dl-lim"></span></div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-hdr"><span id="lbl-tl">Total Limit</span><span id="tl-pct">0%</span></div>
+          <div class="prog-track"><div class="prog-fill" id="tl-fill" style="width:0%;background:var(--grn)"></div></div>
+          <div class="prog-meta"><span id="tl-used"></span><span id="tl-lim"></span></div>
+        </div>
+      </div>
+      <div class="tbl-card au d4">
+        <div class="tbl-toolbar">
+          <div class="filter-pills" id="log-filters"></div>
+          <div style="font-size:.6rem;color:var(--t2);font-family:'JetBrains Mono',monospace;" id="log-count"></div>
+        </div>
+        <div class="tbl-wrap">
+          <table><thead id="log-thead"></thead><tbody id="log-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ADD TRADE ══ -->
+    <div class="page" id="page-addtrade">
+      <div class="page-hdr au d1">
+        <div class="page-title" id="lbl-at-title">Log a Trade</div>
+        <button class="btn" onclick="goTo('log')" id="lbl-back">← Back</button>
+      </div>
+      <div class="form-wrap au d2">
+
+        <!-- SECTION 1: Basic Info -->
+        <div class="form-section">
+          <div class="form-section-title">📋 <span id="fs1">Trade Details</span></div>
+          <div class="fg fg5" style="margin-bottom:10px;">
+            <div class="field"><label id="lf-date">Date</label><input type="date" id="f-date"></div>
+            <div class="field"><label id="lf-time">Time</label><input type="time" id="f-time"></div>
+            <div class="field"><label id="lf-pair">Pair / Symbol</label><input type="text" id="f-asset" placeholder="EUR/USD · BTC/USD"></div>
+            <div class="field"><label id="lf-mkt">Market</label>
+              <select id="f-market">
+                <option value="forex">Forex</option>
+                <option value="crypto">Crypto</option>
+              </select>
+            </div>
+            <div class="field"><label id="lf-sess">Session</label>
+              <select id="f-session">
+                <option>London</option><option>New York</option><option>Asia</option>
+                <option>London/NY Overlap</option><option>Pre-Market</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg fg4">
+            <div class="field"><label id="lf-dir">Direction</label>
+              <div class="dir-toggle">
+                <button class="dir-btn long on" id="btn-long" onclick="setDir('long')">▲ BUY</button>
+                <button class="dir-btn short" id="btn-short" onclick="setDir('short')">▼ SELL</button>
+              </div>
+            </div>
+            <div class="field"><label id="lf-tf">Timeframe</label>
+              <select id="f-tf">
+                <option>M1</option><option>M5</option><option>M15</option><option>M30</option>
+                <option>H1</option><option>H4</option><option>D1</option><option>W1</option>
+              </select>
+            </div>
+            <div class="field"><label id="lf-psych">Psychology</label>
+              <select id="f-emotion">
+                <option value="Calm">😌 Calm & Focused</option><option value="Confident">💪 Confident</option>
+                <option value="Anxious">😰 Anxious</option><option value="FOMO">😤 FOMO</option>
+                <option value="Revenge">😡 Revenge</option><option value="Tired">😴 Tired</option><option value="Overconfident">🤯 Overconfident</option>
+              </select>
+            </div>
+            <div class="field"><label id="lf-status">Status</label>
+              <select id="f-status">
+                <option value="open">🔵 Open</option><option value="win">✅ Win</option>
+                <option value="loss">❌ Loss</option><option value="breakeven">➖ Breakeven</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Prices -->
+        <div class="form-section">
+          <div class="form-section-title">📈 <span id="fs2">Price Levels</span></div>
+          <div class="fg fg4" style="margin-bottom:10px;">
+            <div class="field"><label id="lf-entry">Entry Price</label><input type="number" step="0.00001" id="f-entry" placeholder="0.00000" oninput="calcLot()"></div>
+            <div class="field"><label id="lf-sl">Stop Loss</label><input type="number" step="0.00001" id="f-sl" placeholder="0.00000" oninput="calcLot()"></div>
+            <div class="field"><label id="lf-tp1">Take Profit 1</label><input type="number" step="0.00001" id="f-tp1" placeholder="0.00000" oninput="calcLot()"></div>
+            <div class="field"><label id="lf-tp2">Take Profit 2</label><input type="number" step="0.00001" id="f-tp2" placeholder="0.00000"></div>
+          </div>
+          <div class="fg fg4">
+            <div class="field"><label id="lf-preset">Pair Preset</label>
+              <select id="f-preset" onchange="applyPreset()">
+                <option value="">— Forex Pairs —</option>
+                <option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option>
+                <option value="USDJPY">USD/JPY</option><option value="XAUUSD">XAU/USD (Gold)</option>
+                <option value="GBPJPY">GBP/JPY</option><option value="AUDUSD">AUD/USD</option>
+                <option value="USDCAD">USD/CAD</option><option value="USDCHF">USD/CHF</option>
+                <option value="">— Crypto —</option>
+                <option value="BTCUSD">BTC/USD</option><option value="ETHUSD">ETH/USD</option>
+                <option value="SOLUSD">SOL/USD</option><option value="BNBUSD">BNB/USD</option>
+                <option value="XRPUSD">XRP/USD</option>
+              </select>
+            </div>
+            <div class="field"><label id="lf-pip">Pip Value ($/pip)</label><input type="number" step="0.01" id="f-pipval" oninput="calcLot()"></div>
+            <div class="field"><label id="lf-ps">Pip Size</label><input type="number" step="0.00001" id="f-pipsize" oninput="calcLot()"></div>
+            <div class="field"><label id="lf-lots">Lots / Units</label><input type="number" step="0.01" id="f-size" placeholder="Auto-calculated"></div>
+          </div>
+        </div>
+
+        <!-- LOT RESULT -->
+        <div class="lot-result" id="lot-result">
+          <div><div class="lot-item-l" id="ll-sug">Suggested Lots</div><div class="lot-item-v ok" id="lr-lots">—</div></div>
+          <div><div class="lot-item-l" id="ll-risk">Risk Amount (2%)</div><div class="lot-item-v" id="lr-risk">—</div></div>
+          <div><div class="lot-item-l" id="ll-rr">R:R Ratio</div><div class="lot-item-v" id="lr-rr">—</div></div>
+          <div><div class="lot-item-l" id="ll-sl">SL Distance</div><div class="lot-item-v" id="lr-sl">—</div></div>
+        </div>
+
+        <!-- SECTION 3: ICT Concepts -->
+        <div class="form-section">
+          <div class="form-section-title">🔮 <span id="fs3">ICT Concepts</span></div>
+          <div class="indicator-grid" id="ict-tags"></div>
+        </div>
+
+        <!-- SECTION 4: Classic Indicators -->
+        <div class="form-section">
+          <div class="form-section-title">📊 <span id="fs4">Classic Indicators</span></div>
+          <div class="indicator-grid" id="classic-tags"></div>
+        </div>
+
+        <!-- SECTION 5: Outcome -->
+        <div class="form-section">
+          <div class="form-section-title">💰 <span id="fs5">Trade Outcome</span></div>
+          <div class="fg fg3" style="margin-bottom:10px;">
+            <div class="field"><label id="lf-pnl">Actual P&L ($)</label><input type="number" step="0.01" id="f-pnl" placeholder="0.00"></div>
+            <div class="field"><label id="lf-strat">Strategy</label>
+              <select id="f-strategy">
+                <option value="">— Select —</option>
+                <option>Smart Money Concept</option><option>ICT Killzone</option><option>Order Block Entry</option>
+                <option>FVG Fill</option><option>BOS/CHoCH Play</option><option>Liquidity Grab</option>
+                <option>EMA Cross</option><option>RSI Divergence</option><option>Support/Resistance</option>
+                <option>Trend Follow</option><option>Reversal</option><option>News Trade</option><option>Scalp</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label id="lf-conf">Confidence (1-10)</label>
+              <select id="f-confidence">
+                <option value="">—</option>
+                <option value="1">1 — Very Low</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5 — Medium</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                <option value="10">10 — Maximum</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg fg2">
+            <div class="field"><label id="lf-notes">Pre-Trade Notes</label><textarea id="f-notes" placeholder="Setup details, bias, confluences..."></textarea></div>
+            <div class="field"><label id="lf-review">Post-Trade Review</label><textarea id="f-review" placeholder="What went right/wrong? Lessons learned..."></textarea></div>
+          </div>
+        </div>
+
+        <button class="submit-btn" onclick="addTrade()"><span id="lbl-submit">RECORD TRADE</span></button>
+      </div>
+    </div>
+
+    <!-- ══ NOTEBOOK ══ -->
+    <div class="page" id="page-notebook">
+      <div class="page-hdr au d1">
+        <div class="page-title" id="lbl-nb-title">Notebook</div>
+        <button class="btn red" onclick="newNote()">✎ <span id="lbl-nb-new">New Entry</span></button>
+      </div>
+      <div class="nb-layout au d2">
+        <div class="nb-list-card">
+          <div class="nb-list-hdr"><input class="nb-search" id="nb-search" oninput="renderNbList()" id="lbl-nb-search" placeholder="Search notes..."></div>
+          <div class="nb-list-body" id="nb-list"></div>
+        </div>
+        <div class="nb-editor-card">
+          <div class="nb-editor-hdr">
+            <input class="nb-editor-title" id="nb-ed-title" placeholder="Entry title...">
+            <input class="nb-editor-tags-input" id="nb-ed-tags" placeholder="#tag1 #tag2">
+            <button class="btn red" onclick="saveNote()"><span id="lbl-nb-save">Save</span></button>
+            <button class="btn sm" onclick="deleteNote()" style="color:var(--red);border-color:var(--redborder);">🗑</button>
+          </div>
+          <div class="nb-body"><textarea class="nb-textarea" id="nb-ed-body" placeholder="Write your journal entry...
+
+Use #tags: #FOMO #RevengeTrade #ASetup #NewsPlay #SmartMoney
+
+Reflect on your trading session, emotions, and market behavior."></textarea></div>
+          <div class="nb-footer">
+            <span style="font-size:.58rem;color:var(--t2);font-family:'JetBrains Mono',monospace;" id="nb-ed-date"></span>
+            <div class="nb-day-pnl" id="nb-day-pnl"></div>
+            <span style="margin-left:auto;font-size:.58rem;color:var(--t2);font-family:'JetBrains Mono',monospace;" id="nb-char-count"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ AI ══ -->
+    <div class="page" id="page-ai">
+      <div class="page-hdr au d1">
+        <div class="page-title" id="lbl-ai-title">NQTRT AI</div>
+        <button class="btn" onclick="clearChat()" id="lbl-ai-clear">Clear Chat</button>
+      </div>
+      <div class="ai-layout au d2">
+        <div class="chat-card">
+          <div class="chat-hdr">
+            <div class="ai-avatar">🤖</div>
+            <div><div class="chat-name" id="ai-name">NQTRT AI Coach</div><div class="chat-sub" id="ai-sub">Powered by Claude AI · Forex & Crypto Expert</div></div>
+            <div class="online-dot"></div>
+          </div>
+          <div class="chat-msgs" id="chat-msgs"></div>
+          <div class="chat-input-wrap">
+            <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ask about your trades, analysis, strategies..."
+              onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
+            <button class="send-btn" onclick="sendMsg()">➤</button>
+          </div>
+        </div>
+        <div class="presets-card">
+          <div class="card-hdr"><div class="card-hdr-title" id="lbl-quick-prompts">⚡ Quick Analysis</div></div>
+          <div class="presets-body" id="presets-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ACCOUNTS ══ -->
+    <div class="page" id="page-accounts">
+      <div class="page-hdr au d1">
+        <div class="page-title" id="lbl-acc-title">Accounts</div>
+        <button class="btn red" onclick="openModal('new-profile')">＋ <span id="lbl-acc-new">New Profile</span></button>
+      </div>
+      <div class="accs-grid au d2" id="accs-grid"></div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ════════════════════════════════════════════════
+//  CONSTANTS
+// ════════════════════════════════════════════════
+const FOREX_PRESETS={
+  EURUSD:{pipval:10,pipsize:.0001,type:'forex'},GBPUSD:{pipval:10,pipsize:.0001,type:'forex'},
+  USDJPY:{pipval:9.1,pipsize:.01,type:'forex'},XAUUSD:{pipval:1,pipsize:.1,type:'forex'},
+  GBPJPY:{pipval:9.1,pipsize:.01,type:'forex'},AUDUSD:{pipval:10,pipsize:.0001,type:'forex'},
+  USDCAD:{pipval:7.7,pipsize:.0001,type:'forex'},USDCHF:{pipval:11,pipsize:.0001,type:'forex'},
+  BTCUSD:{pipval:1,pipsize:1,type:'crypto'},ETHUSD:{pipval:1,pipsize:.01,type:'crypto'},
+  SOLUSD:{pipval:1,pipsize:.001,type:'crypto'},BNBUSD:{pipval:1,pipsize:.01,type:'crypto'},
+  XRPUSD:{pipval:1,pipsize:.0001,type:'crypto'},
+};
+
+const ICT_CONCEPTS=['Order Block (OB)','Fair Value Gap (FVG)','Break of Structure (BOS)','Change of Character (CHoCH)','Liquidity Sweep','Buyside Liquidity','Sellside Liquidity','Optimal Trade Entry (OTE)','Breaker Block','Mitigation Block','Inducement','Premium/Discount','Killzone','Asian Range','NWOG/NDOG','Market Structure Shift','Equal Highs/Lows','Power of 3','Accumulation/Distribution','Smart Money Divergence'];
+
+const CLASSIC_INDICATORS=['EMA 20','EMA 50','EMA 200','SMA 200','RSI Overbought','RSI Oversold','RSI Divergence','MACD Cross','MACD Divergence','Bollinger Bands','Fibonacci Retracement','Fibonacci Extension','VWAP','Volume Spike','ATR','Stochastic','Ichimoku Cloud','Pivot Points','Support Level','Resistance Level','Trend Line','Channel Break','Head & Shoulders','Double Top','Double Bottom','Wedge Pattern','Flag Pattern','Triangle Break'];
+
+const FOREX_MKT=[
+  {sym:'EUR/USD',price:1.1362,chg:+0.22,type:'forex'},
+  {sym:'GBP/USD',price:1.3245,chg:-0.14,type:'forex'},
+  {sym:'XAU/USD',price:3342.80,chg:+1.12,type:'forex'},
+  {sym:'USD/JPY',price:142.45,chg:+0.31,type:'forex'},
+  {sym:'BTC/USD',price:84250,chg:+2.15,type:'crypto'},
+  {sym:'ETH/USD',price:1842.50,chg:+1.68,type:'crypto'},
+  {sym:'SOL/USD',price:142.30,chg:+3.21,type:'crypto'},
+];
+
+// ════════════════════════════════════════════════
+//  TRANSLATIONS
+// ════════════════════════════════════════════════
+const T={
+  en:{
+    sbSub:'Trading Journal',menuLbl:'MENU',
+    dashboard:'Dashboard',log:'Trade Log',addtrade:'Log Trade',notebook:'Notebook',ai:'NQTRT AI',accounts:'Accounts',
+    settings:'Settings',lightMode:'Light Mode',darkMode:'Dark Mode',arabic:'عربي',english:'English',
+    today:'Today',addTrade:'Add Trade',back:'← Back',logATrade:'Log a Trade',
+    todayPnl:"Today's P&L",totalPnl:'Total P&L',winRate:'Win Rate',profitFactor:'Profit Factor',bestTrade:'Best Trade',drawdown:'Drawdown',
+    monthlyPnl:'Monthly P&L',avgWL:'Avg Win / Loss',
+    equityCurve:'Equity Curve',pnlDay:'P&L by Day',
+    scoreTitle:'NQTRT Score',fgTitle:'Fear & Greed',fear:'Fear',greed:'Greed',
+    mktTitle:'Market Prices',recentTitle:'Recent Trades',
+    dlLbl:'Daily Limit',tlLbl:'Total Limit',used:'Used',limit:'Limit',
+    warnTotal:'ACCOUNT BLOWN — Total drawdown exceeded. Stop trading immediately.',
+    warnDaily:'DAILY LIMIT HIT — Stop trading for today.',
+    warnClose:'WARNING — Approaching daily limit. Extreme caution required.',
+    logTitle:'Trade Log',logAdd:'Add Trade',
+    fs1:'Trade Details',fs2:'Price Levels',fs3:'ICT Concepts',fs4:'Classic Indicators',fs5:'Trade Outcome',
+    lf_date:'Date',lf_time:'Time',lf_pair:'Pair / Symbol',lf_mkt:'Market',lf_sess:'Session',
+    lf_dir:'Direction',lf_tf:'Timeframe',lf_psych:'Psychology',lf_status:'Status',
+    lf_entry:'Entry Price',lf_sl:'Stop Loss',lf_tp1:'Take Profit 1',lf_tp2:'Take Profit 2',
+    lf_preset:'Pair Preset',lf_pip:'Pip Value ($/pip)',lf_ps:'Pip Size',lf_lots:'Lots / Units',
+    ll_sug:'Suggested Lots',ll_risk:'Risk Amount (2%)',ll_rr:'R:R Ratio',ll_sl:'SL Distance',
+    lf_pnl:'Actual P&L ($)',lf_strat:'Strategy',lf_conf:'Confidence (1-10)',
+    lf_notes:'Pre-Trade Notes',lf_review:'Post-Trade Review',
+    submitTrade:'RECORD TRADE',
+    all:'All',today2:'Today',wins:'Wins',losses:'Losses',open:'Open',forex:'Forex',crypto:'Crypto',
+    noTrades:'No trades logged yet',noRecent:'No recent trades',
+    buy:'▲ BUY',sell:'▼ SELL',
+    winS:'Win',lossS:'Loss',openS:'Open',beS:'BE',
+    nbTitle:'Notebook',nbNew:'New Entry',nbSave:'Save',nbSearch:'Search notes...',
+    aiTitle:'NQTRT AI',aiSub:'Powered by Claude AI · Forex & Crypto Expert',aiClear:'Clear Chat',
+    quickPrompts:'⚡ Quick Analysis',
+    aiWelcome:"Hello! I'm your NQTRT AI trading coach specializing in Forex & Crypto.\n\nI can analyze your trade data, identify patterns in your ICT setups, review your psychology, and help you improve performance.\n\nWhat would you like to explore?",
+    aiPresets:['📊 Analyze my overall performance','🔮 Review my ICT concept usage','🧠 Analyze my psychology patterns','📉 What are my worst habits?','💡 Which strategies perform best?','⚡ When do I break my rules?','💰 Review my Forex vs Crypto results','🎯 Identify my best trading hours'],
+    accTitle:'Accounts',accNew:'New Profile',active:'ACTIVE',edit:'Edit',del:'Delete',
+    profName:'Profile Name',capital:'Capital ($)',dailyLimitPct:'Daily Limit %',totalLimitPct:'Total Limit %',
+    apply:'Apply',cancel:'Cancel',delProf:'Delete Profile',confirmDel:'Delete this profile and ALL trades?',delete:'Delete',editProf:'Edit Profile',newProf:'New Profile',
+  },
+  ar:{
+    sbSub:'سجل التداول',menuLbl:'القائمة',
+    dashboard:'لوحة التحكم',log:'سجل الصفقات',addtrade:'تسجيل صفقة',notebook:'المفكرة',ai:'NQTRT AI',accounts:'الحسابات',
+    settings:'الإعدادات',lightMode:'الوضع الفاتح',darkMode:'الوضع الداكن',arabic:'عربي',english:'English',
+    today:'اليوم',addTrade:'إضافة صفقة',back:'→ رجوع',logATrade:'تسجيل صفقة',
+    todayPnl:'ربح اليوم',totalPnl:'إجمالي الربح',winRate:'نسبة الفوز',profitFactor:'معامل الربح',bestTrade:'أفضل صفقة',drawdown:'السحب',
+    monthlyPnl:'ربح الشهر',avgWL:'متوسط ربح/خسارة',
+    equityCurve:'منحنى رأس المال',pnlDay:'الربح اليومي',
+    scoreTitle:'تقييم NQTRT',fgTitle:'الخوف والطمع',fear:'خوف',greed:'طمع',
+    mktTitle:'أسعار السوق',recentTitle:'آخر الصفقات',
+    dlLbl:'الحد اليومي',tlLbl:'الحد الكلي',used:'مستخدم',limit:'الحد',
+    warnTotal:'تجاوزت الحد الكلي — أوقف التداول فوراً.',
+    warnDaily:'تجاوزت الحد اليومي — توقف اليوم.',
+    warnClose:'تحذير — اقتربت من الحد اليومي.',
+    logTitle:'سجل الصفقات',logAdd:'إضافة صفقة',
+    fs1:'تفاصيل الصفقة',fs2:'مستويات السعر',fs3:'مفاهيم ICT',fs4:'المؤشرات الكلاسيكية',fs5:'نتيجة الصفقة',
+    lf_date:'التاريخ',lf_time:'الوقت',lf_pair:'الزوج / الرمز',lf_mkt:'السوق',lf_sess:'الجلسة',
+    lf_dir:'الاتجاه',lf_tf:'الإطار الزمني',lf_psych:'النفسية',lf_status:'الحالة',
+    lf_entry:'سعر الدخول',lf_sl:'وقف الخسارة',lf_tp1:'الهدف الأول',lf_tp2:'الهدف الثاني',
+    lf_preset:'زوج جاهز',lf_pip:'قيمة النقطة ($/pip)',lf_ps:'حجم النقطة',lf_lots:'اللوت / الوحدات',
+    ll_sug:'اللوت المقترح',ll_risk:'مبلغ المخاطرة (2%)',ll_rr:'نسبة R:R',ll_sl:'مسافة SL',
+    lf_pnl:'الربح/الخسارة ($)',lf_strat:'الاستراتيجية',lf_conf:'الثقة (1-10)',
+    lf_notes:'ملاحظات قبل الصفقة',lf_review:'مراجعة ما بعد الصفقة',
+    submitTrade:'تسجيل الصفقة',
+    all:'الكل',today2:'اليوم',wins:'رابحة',losses:'خاسرة',open:'مفتوحة',forex:'فوركس',crypto:'كريبتو',
+    noTrades:'لا توجد صفقات بعد',noRecent:'لا توجد صفقات حديثة',
+    buy:'▲ شراء',sell:'▼ بيع',
+    winS:'رابحة',lossS:'خاسرة',openS:'مفتوحة',beS:'تعادل',
+    nbTitle:'المفكرة',nbNew:'إدخال جديد',nbSave:'حفظ',nbSearch:'بحث...',
+    aiTitle:'NQTRT AI',aiSub:'مدعوم بـ Claude AI · خبير فوركس وكريبتو',aiClear:'مسح المحادثة',
+    quickPrompts:'⚡ تحليل سريع',
+    aiWelcome:'مرحباً! أنا مدربك في التداول NQTRT AI متخصص في الفوركس والكريبتو.\n\nأستطيع تحليل بيانات صفقاتك، مراجعة إعدادات ICT، تحليل نفسيتك، ومساعدتك على تحسين أدائك.\n\nماذا تريد أن نستعرض؟',
+    aiPresets:['📊 حلل أدائي العام','🔮 راجع استخدامي لمفاهيم ICT','🧠 حلل أنماطي النفسية','📉 ما هي أسوأ عاداتي؟','💡 أي الاستراتيجيات تؤدي أفضل؟','⚡ متى أكسر قواعدي؟','💰 قارن نتائج الفوركس والكريبتو','🎯 حدد أفضل أوقات تداولي'],
+    accTitle:'الحسابات',accNew:'بروفايل جديد',active:'نشط',edit:'تعديل',del:'حذف',
+    profName:'اسم البروفايل',capital:'رأس المال ($)',dailyLimitPct:'الحد اليومي %',totalLimitPct:'الحد الكلي %',
+    apply:'تطبيق',cancel:'إلغاء',delProf:'حذف البروفايل',confirmDel:'حذف هذا البروفايل وجميع صفقاته؟',delete:'حذف',editProf:'تعديل البروفايل',newProf:'بروفايل جديد',
+  }
+};
+
+// ════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════
+function loadState(){
+  try{const d=JSON.parse(localStorage.getItem('nqtrt_pro')||'null');if(d)return d;}catch{}
+  const p={id:'1',name:'Main Account',capital:25000,dailyPct:5,totalPct:10,market:'forex',trades:[]};
+  return{profiles:[p],active:'1',lang:'en',dark:true,notes:[],chat:[]};
+}
+let S=loadState();
+function save(){try{localStorage.setItem('nqtrt_pro',JSON.stringify(S));}catch{}}
+const getP=()=>S.profiles.find(p=>p.id===S.active)||S.profiles[0];
+const isRtl=()=>S.lang==='ar';
+const tx=()=>T[S.lang];
+const $=id=>document.getElementById(id);
+const setT=(id,v)=>{const e=$(id);if(e)e.textContent=v;}
+const setH=(id,v)=>{const e=$(id);if(e)e.innerHTML=v;}
+
+// ════════════════════════════════════════════════
+//  STATS
+// ════════════════════════════════════════════════
+function getStats(prof){
+  if(!prof)return{};
+  const cap=prof.capital,dp=prof.dailyPct/100,tp=prof.totalPct/100;
+  const cl=prof.trades.filter(t=>t.status!=='open');
+  const dc=cl.filter(t=>t.date===todayStr());
+  const dpnl=dc.reduce((s,t)=>s+t.pnl,0);
+  const tpnl=cl.reduce((s,t)=>s+t.pnl,0);
+  const wins=cl.filter(t=>t.status==='win'),losses=cl.filter(t=>t.status==='loss');
+  const w=wins.length,l=losses.length;
+  const wr=cl.length>0?(w/cl.length*100).toFixed(1)+'%':'0%';
+  const avgW=w>0?wins.reduce((s,t)=>s+t.pnl,0)/w:0;
+  const avgL=l>0?losses.reduce((s,t)=>s+Math.abs(t.pnl),0)/l:0;
+  const pf=avgL>0?((avgW*w)/(avgL*l)).toFixed(2):'∞';
+  const pnls=cl.map(t=>t.pnl);
+  const best=pnls.length>0?Math.max(...pnls):0;
+  const tl=cl.filter(t=>t.pnl<0).reduce((s,t)=>s+Math.abs(t.pnl),0);
+  const dayLimit=cap*dp,totLimit=cap*tp;
+  const dl=Math.abs(Math.min(0,dpnl)),tlo=Math.abs(Math.min(0,tpnl));
+  return{dpnl,tpnl,tl,w,l,wr,avgW,avgL,pf,best,dayLimit,totLimit,dl,tlo,
+    dpPct:Math.min(dl/dayLimit*100,100),tpPct:Math.min(tlo/totLimit*100,100),
+    dayTrades:dc.length,totalTrades:cl.length,riskAmt:cap*0.02};
+}
+
+function calcScore(prof){
+  if(!prof)return 0;
+  const st=getStats(prof),cl=prof.trades.filter(t=>t.status!=='open');
+  if(!cl.length)return 0;
+  let s=0;
+  s+=Math.min(parseFloat(st.wr)*0.3,30);
+  s+=Math.min((parseFloat(st.pf)||0)*5,20);
+  s+=Math.max(0,30-(st.tlo/prof.capital)*300);
+  s+=Math.min(cl.length*0.5,20);
+  return Math.min(Math.round(s),100);
+}
+
+function getWarn(prof){
+  if(!prof)return null;
+  const st=getStats(prof),t=tx();
+  if(st.tl>=(prof.capital*prof.totalPct/100))return t.warnTotal;
+  if(st.dl>=(prof.capital*prof.dailyPct/100))return t.warnDaily;
+  if(st.dl>=(prof.capital*prof.dailyPct/100*.8))return t.warnClose;
+  return null;
+}
+
+const fmtM=n=>{if(n===0)return'$0.00';return(n>0?'+':'-')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
+const fmtA=n=>'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const todayStr=()=>new Date().toISOString().split('T')[0];
+const nowTime=()=>new Date().toTimeString().slice(0,5);
+
+// ════════════════════════════════════════════════
+//  INDICATOR TAGS STATE
+// ════════════════════════════════════════════════
+let selICT=new Set(),selClassic=new Set();
+function renderIndicatorTags(){
+  $('ict-tags').innerHTML=ICT_CONCEPTS.map(c=>`<button class="ind-tag ict${selICT.has(c)?' sel':''}" onclick="toggleICT('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('');
+  $('classic-tags').innerHTML=CLASSIC_INDICATORS.map(c=>`<button class="ind-tag classic${selClassic.has(c)?' sel':''}" onclick="toggleClassic('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('');
+}
+function toggleICT(c){selICT.has(c)?selICT.delete(c):selICT.add(c);renderIndicatorTags();}
+function toggleClassic(c){selClassic.has(c)?selClassic.delete(c):selClassic.add(c);renderIndicatorTags();}
+
+// ════════════════════════════════════════════════
+//  DIRECTION & LOT CALC
+// ════════════════════════════════════════════════
+let tradeDir='long';
+function setDir(d){
+  tradeDir=d;
+  const t=tx();
+  $('btn-long').className='dir-btn long'+(d==='long'?' on':'');
+  $('btn-short').className='dir-btn short'+(d==='short'?' on':'');
+}
+
+function applyPreset(){
+  const v=$('f-preset').value;if(!v||!FOREX_PRESETS[v])return;
+  const p=FOREX_PRESETS[v];
+  $('f-pipval').value=p.pipval;$('f-pipsize').value=p.pipsize;
+  if(!$('f-asset').value)$('f-asset').value=v.replace('USD','/'+'USD').replace('EUR/','EUR/');
+  $('f-market').value=p.type;
+  calcLot();
+}
+
+function calcLot(){
+  const prof=getP();if(!prof)return;
+  const ra=prof.capital*.02;
+  const e=+$('f-entry').value,s=+$('f-sl').value,tp=+$('f-tp1').value;
+  const pv=+$('f-pipval').value,ps=+$('f-pipsize').value;
+  $('lr-risk').textContent=fmtA(ra)+' (2%)';
+  if(!e||!s||!pv||!ps){$('lr-lots').textContent='—';$('lr-rr').textContent='—';$('lr-sl').textContent='—';$('lr-lots').className='lot-item-v';$('lr-rr').className='lot-item-v';return;}
+  const sld=Math.abs(e-s),slp=sld/ps,lots=slp>0?ra/(slp*pv):0;
+  $('lr-sl').textContent=sld.toFixed(5)+' ('+slp.toFixed(1)+'p)';
+  $('lr-lots').textContent=lots.toFixed(2)+' lots';$('lr-lots').className='lot-item-v ok';
+  $('f-size').value=lots.toFixed(2);
+  if(tp){const r=(Math.abs(tp-e)/sld).toFixed(2);$('lr-rr').textContent='1:'+r;$('lr-rr').className='lot-item-v '+(+r>=2?'ok':+r>=1?'warn':'bad');}
+  else{$('lr-rr').textContent='—';$('lr-rr').className='lot-item-v';}
+}
+
+// ════════════════════════════════════════════════
+//  ADD / DELETE TRADE
+// ════════════════════════════════════════════════
+function addTrade(){
+  const asset=$('f-asset').value.trim(),entry=$('f-entry').value;
+  if(!asset||!entry){alert(isRtl()?'أدخل الزوج وسعر الدخول':'Enter pair and entry price.');return;}
+  const prof=getP();if(!prof)return;
+  const sl=+$('f-sl').value||null,tp1=+$('f-tp1').value||null,e=+entry;
+  let rr='—';if(sl&&tp1)rr='1:'+(Math.abs(tp1-e)/Math.abs(e-sl)).toFixed(2);
+  prof.trades.unshift({
+    id:Date.now().toString(),date:$('f-date').value||todayStr(),time:$('f-time').value||nowTime(),
+    asset:asset.toUpperCase(),dir:tradeDir,market:$('f-market').value,
+    entry:e,sl,tp1,tp2:+$('f-tp2').value||null,tf:$('f-tf').value,
+    size:+$('f-size').value||null,pnl:+$('f-pnl').value||0,status:$('f-status').value,
+    strategy:$('f-strategy').value,session:$('f-session').value,emotion:$('f-emotion').value,
+    confidence:+$('f-confidence').value||null,
+    ictConcepts:[...selICT],classicIndicators:[...selClassic],
+    notes:$('f-notes').value.trim(),review:$('f-review').value.trim(),rr
+  });
+  save();
+  ['f-asset','f-entry','f-sl','f-tp1','f-tp2','f-size','f-pnl','f-notes','f-review'].forEach(id=>{$(id).value='';});
+  $('f-status').value='open';$('f-strategy').value='';$('f-preset').value='';$('f-confidence').value='';
+  selICT=new Set();selClassic=new Set();renderIndicatorTags();setDir('long');
+  goTo('log');
+}
+
+function delTrade(profId,tradeId){
+  const p=S.profiles.find(pr=>pr.id===profId);if(!p)return;
+  p.trades=p.trades.filter(t=>t.id!==tradeId);save();renderAll();
+}
+
+// ════════════════════════════════════════════════
+//  PROFILES
+// ════════════════════════════════════════════════
+function createProfile(name,cap,dp,tp){
+  const p={id:Date.now().toString(),name:name||'New Account',capital:+cap||25000,dailyPct:+dp||5,totalPct:+tp||10,trades:[]};
+  S.profiles.push(p);S.active=p.id;save();renderAll();
+}
+function editProfile(id,name,cap,dp,tp){
+  const p=S.profiles.find(pr=>pr.id===id);if(!p)return;
+  if(name)p.name=name;if(cap)p.capital=+cap;if(dp)p.dailyPct=+dp;if(tp)p.totalPct=+tp;
+  save();renderAll();
+}
+function deleteProfile(id){
+  if(S.profiles.length<=1){alert(isRtl()?'لا يمكن حذف الحساب الأخير':'Cannot delete last profile.');return;}
+  S.profiles=S.profiles.filter(p=>p.id!==id);if(S.active===id)S.active=S.profiles[0].id;
+  save();renderAll();
+}
+function switchProfile(id){S.active=id;save();closeModal();renderAll();}
+
+// ════════════════════════════════════════════════
+//  MODAL
+// ════════════════════════════════════════════════
+let mType=null,mData=null;
+function openModal(type,data){
+  mType=type;mData=typeof data==='string'?JSON.parse(data.replace(/&quot;/g,'"')):data;
+  const t=tx(),prof=getP();let html='';
+  if(type==='new-profile'||type==='edit-profile'){
+    const isNew=type==='new-profile',ed=mData||{};
+    html=`<div class="modal-title">${isNew?t.newProf:t.editProf}</div>
+    <div class="modal-sub">${isNew?t.profName:ed.name||''}</div>
+    <div class="m-field"><label class="m-label">${t.profName}</label><input class="m-input" id="m-name" value="${ed.name||''}" placeholder="e.g. Forex Live"></div>
+    <div class="m-field"><label class="m-label">${t.capital}</label><input class="m-input" id="m-cap" type="number" value="${ed.capital||25000}"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+      <div class="m-field"><label class="m-label">${t.dailyLimitPct}</label><input class="m-input" id="m-dp" type="number" step=".5" value="${ed.dailyPct||5}"></div>
+      <div class="m-field"><label class="m-label">${t.totalLimitPct}</label><input class="m-input" id="m-tp" type="number" step=".5" value="${ed.totalPct||10}"></div>
+    </div>
+    <div class="m-btns"><button class="mbtn" onclick="closeModal()">${t.cancel}</button><button class="mbtn cf" onclick="applyModal()">${t.apply}</button></div>`;
+  }else if(type==='del-profile'){
+    html=`<div class="modal-title">${t.delProf}</div><div class="modal-sub" style="color:var(--red)">${mData?.name||''}</div>
+    <p style="font-size:.76rem;color:var(--t2);margin-bottom:18px;line-height:1.6;">${t.confirmDel}</p>
+    <div class="m-btns"><button class="mbtn" onclick="closeModal()">${t.cancel}</button><button class="mbtn danger" onclick="deleteProfile('${mData?.id}');closeModal();">${t.delete}</button></div>`;
+  }else if(type==='switch-profile'){
+    html=`<div class="modal-title">${t.settings}</div><div class="modal-sub">${prof?.name||''}</div>
+    <div style="margin-bottom:14px;">${S.profiles.map(p=>`<div onclick="switchProfile('${p.id}')" style="padding:10px 13px;border-radius:8px;border:1px solid ${p.id===S.active?'var(--redborder)':'var(--border)'};background:${p.id===S.active?'var(--redbg)':'transparent'};cursor:pointer;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;transition:all .18s;">
+      <div><div style="font-weight:700;font-size:.82rem;">${p.name}</div><div style="font-size:.58rem;color:var(--t2);font-family:'JetBrains Mono',monospace;">${fmtA(p.capital)} · ${p.dailyPct}% / ${p.totalPct}%</div></div>
+      ${p.id===S.active?`<span style="font-size:.48rem;color:var(--red);font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:1px;">${t.active}</span>`:''}
+    </div>`).join('')}</div>
+    <div class="m-btns"><button class="mbtn" onclick="openModal('new-profile')">${t.newProf}</button><button class="mbtn cf" onclick="openModal('edit-profile',getP())">${t.editProf}</button></div>`;
+  }else if(type==='day-trades'){
+    const trades=mData||[];const dp=trades.reduce((s,t)=>s+t.pnl,0);
+    html=`<div class="modal-title">${mData?.date||''}</div>
+    <div class="modal-sub" style="color:${dp>=0?'var(--grn)':'var(--red)'}">${fmtM(dp)} · ${trades.length} trade${trades.length!==1?'s':''}</div>
+    ${trades.map(tr=>`<div style="padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:6px;background:var(--card2);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+        <strong>${tr.asset}</strong><span class="${tr.pnl>=0?'ppos':'pneg'}">${fmtM(tr.pnl)}</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge b-${tr.dir==='long'?'long':'short'}">${tr.dir==='long'?tx().buy:tx().sell}</span>
+        ${tr.market?`<span class="badge b-${tr.market}">${tr.market}</span>`:''}
+        ${tr.strategy?`<span style="font-size:.58rem;color:var(--t2);">${tr.strategy}</span>`:''}
+      </div>
+      ${tr.ictConcepts?.length?`<div style="margin-top:4px;display:flex;gap:3px;flex-wrap:wrap;">${tr.ictConcepts.map(c=>`<span class="tag-chip" style="background:var(--purplebg);color:var(--purple);font-size:.5rem;padding:1px 5px;border-radius:8px;">${c}</span>`).join('')}</div>`:''}
+    </div>`).join('')}
+    <button class="mbtn cf" onclick="closeModal()" style="width:100%;margin-top:4px;">${isRtl()?'إغلاق':'Close'}</button>`;
+  }
+  $('modal-body').innerHTML=html;$('modal-ov').classList.add('open');
+}
+function closeModal(){$('modal-ov').classList.remove('open');mType=null;mData=null;}
+function applyModal(){
+  const n=$('m-name')?.value,c=$('m-cap')?.value,d=$('m-dp')?.value,t=$('m-tp')?.value;
+  if(mType==='new-profile')createProfile(n,c,d,t);
+  else if(mType==='edit-profile')editProfile(mData?.id||getP()?.id,n,c,d,t);
+  closeModal();
+}
+
+// ════════════════════════════════════════════════
+//  CALENDAR
+// ════════════════════════════════════════════════
+let calY=new Date().getFullYear(),calM=new Date().getMonth();
+function chMo(d){calM+=d;if(calM>11){calM=0;calY++;}else if(calM<0){calM=11;calY--;}renderCal();}
+
+function renderCal(){
+  const prof=getP(),filter=$('cal-filter')?.value||'all';
+  const mN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const mNar=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const dN=isRtl()?['أح','إث','ثل','أر','خم','جم','سب']:['Su','Mo','Tu','We','Th','Fr','Sa'];
+  setT('cal-title',(isRtl()?mNar:mN)[calM]+' '+calY);
+  $('cal-days-hdr').innerHTML=dN.map(d=>`<div class="cal-day-name">${d}</div>`).join('');
+  const first=new Date(calY,calM,1).getDay();
+  const dim=new Date(calY,calM+1,0).getDate();
+  const dipm=new Date(calY,calM,0).getDate();
+  const byDate={};
+  if(prof)prof.trades.forEach(tr=>{
+    if(tr.status==='open')return;
+    if(filter==='win'&&tr.status!=='win')return;
+    if(filter==='loss'&&tr.status!=='loss')return;
+    if(!byDate[tr.date])byDate[tr.date]=[];byDate[tr.date].push(tr);
+  });
+  const cells=[];
+  for(let i=0;i<first;i++)cells.push({d:dipm-first+1+i,cur:false});
+  for(let i=1;i<=dim;i++)cells.push({d:i,cur:true});
+  const rem=7-cells.length%7;if(rem<7)for(let i=1;i<=rem;i++)cells.push({d:i,cur:false});
+  let cellH='',wkH='',wkN=1,wkPnl=0;
+  cells.forEach((c,idx)=>{
+    const ds=c.cur?`${calY}-${String(calM+1).padStart(2,'0')}-${String(c.d).padStart(2,'0')}`:'';
+    const isT=ds===todayStr();const trades=byDate[ds]||[];
+    const dp=trades.reduce((s,t)=>s+t.pnl,0);
+    if(c.cur)wkPnl+=dp;
+    cellH+=`<div class="cal-cell${!c.cur?' other':''}${isT?' today':''}" onclick="${c.cur&&trades.length?`showDay('${ds}')`:''}" >
+      <div class="cal-date">${c.d}</div>
+      ${trades.length?`<div class="cal-pnl ${dp>=0?'pos':'neg'}">${fmtM(dp)}</div><div class="cal-dots">${trades.map(tr=>`<span class="cal-dot" style="background:${tr.status==='win'?'var(--grn)':'var(--red)'}"></span>`).join('')}</div>`:''}
+    </div>`;
+    if(idx%7===6){wkH+=`<div class="cal-wk-row"><div class="cal-wk-lbl">Wk ${wkN++}</div><div class="cal-wk-pnl ${wkPnl>=0?'pos':'neg'}">${fmtM(wkPnl)}</div></div>`;wkPnl=0;}
+  });
+  setH('cal-cells',cellH);setH('cal-wk',wkH);
+}
+
+function showDay(ds){
+  const prof=getP();if(!prof)return;
+  const trades=prof.trades.filter(t=>t.date===ds);if(!trades.length)return;
+  const mData={...trades,date:ds};
+  openModal('day-trades',trades.map(t=>({...t,date:ds})));
+}
+
+// ════════════════════════════════════════════════
+//  CHARTS
+// ════════════════════════════════════════════════
+function renderEquity(){
+  const prof=getP(),svg=$('equity-svg');if(!svg)return;
+  const cl=(prof?.trades||[]).filter(t=>t.status!=='open').slice().reverse();
+  if(cl.length<2){svg.innerHTML=`<text x="50%" y="45%" text-anchor="middle" fill="var(--t3)" font-size="11">No data</text>`;return;}
+  let cum=0,pts=[];cl.forEach((tr,i)=>{cum+=tr.pnl;pts.push({x:i/(cl.length-1),y:cum});});
+  const mn=Math.min(...pts.map(p=>p.y)),mx=Math.max(...pts.map(p=>p.y)),rng=mx-mn||1;
+  const W=svg.clientWidth||260,H=76;
+  const d=pts.map((p,i)=>`${i===0?'M':'L'}${(p.x*(W-16)+8).toFixed(1)},${(H-4-(p.y-mn)/rng*(H-8)).toFixed(1)}`).join(' ');
+  const last=pts[pts.length-1],col=last.y>=0?'var(--grn)':'var(--red)';
+  const fx=last.x*(W-16)+8,fy=H-4-(last.y-mn)/rng*(H-8);
+  svg.innerHTML=`<defs><linearGradient id="eq-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity=".15"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+  <path d="${d} L${(pts[pts.length-1].x*(W-16)+8).toFixed(1)},${H} L8,${H} Z" fill="url(#eq-g)"/>
+  <path d="${d}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="3" fill="${col}" stroke="var(--card)" stroke-width="1.5"/>`;
+}
+
+function renderDist(){
+  const prof=getP(),el=$('dist-bars');if(!el)return;
+  const cl=(prof?.trades||[]).filter(t=>t.status!=='open');
+  if(!cl.length){el.innerHTML='<span style="margin:auto;font-size:.7rem;color:var(--t2)">No data</span>';return;}
+  const days={};cl.forEach(t=>{if(!days[t.date])days[t.date]=0;days[t.date]+=t.pnl;});
+  const vals=Object.values(days).slice(-14);const mx=Math.max(...vals.map(Math.abs))||1;
+  el.innerHTML=vals.map(v=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+    <div style="width:100%;background:${v>=0?'var(--grn)':'var(--red)'};height:${Math.max(3,Math.abs(v)/mx*65)}px;border-radius:2px 2px 0 0;opacity:.8;"></div>
+  </div>`).join('');
+}
+
+// ════════════════════════════════════════════════
+//  SCORE
+// ════════════════════════════════════════════════
+function renderScore(){
+  const id=$('score-sel')?.value||S.active;
+  const prof=S.profiles.find(p=>p.id===id)||getP();
+  const sc=calcScore(prof),st=getStats(prof);
+  setT('score-val',sc);if($('score-fill'))$('score-fill').style.width=sc+'%';
+  setH('score-details',`
+    <div class="score-detail-item"><div class="sdi-label">WIN RATE</div><div class="sdi-val">${st.wr||'0%'}</div></div>
+    <div class="score-detail-item"><div class="sdi-label">P.FACTOR</div><div class="sdi-val">${st.pf||'—'}</div></div>
+    <div class="score-detail-item"><div class="sdi-label">TRADES</div><div class="sdi-val">${st.totalTrades||0}</div></div>
+    <div class="score-detail-item"><div class="sdi-label">DRAWDOWN</div><div class="sdi-val" style="color:var(--red)">${fmtA(st.tl||0)}</div></div>
+  `);
+}
+
+// ════════════════════════════════════════════════
+//  TODAY WIDGET
+// ════════════════════════════════════════════════
+function renderTodayWidget(){
+  const now=new Date();const t=tx();
+  const mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const mnar=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const wdar=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  setT('lbl-today',t.today);setT('today-weekday',(isRtl()?wdar:wd)[now.getDay()]);
+  setT('today-big',now.getDate()+' '+(isRtl()?mnar:mn)[now.getMonth()]);
+  setT('today-sub',now.getFullYear()+'');
+  const fd=new Date(now.getFullYear(),now.getMonth(),1).getDay();
+  const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  const dh=isRtl()?['أ','إ','ث','أ','خ','ج','س']:['M','T','W','T','F','S','S'];
+  let h=dh.map(d=>`<div style="text-align:center;font-size:.45rem;color:var(--t3);font-family:'JetBrains Mono',monospace;">${d}</div>`).join('');
+  for(let i=0;i<fd;i++)h+=`<div></div>`;
+  for(let i=1;i<=dim;i++)h+=`<div style="width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:.56rem;font-family:'JetBrains Mono',monospace;color:var(--t2);${i===now.getDate()?'background:var(--red);color:#fff;':''}">${i}</div>`;
+  setH('mini-cal',h);
+  // Score selector
+  const sel=$('score-sel');if(sel){sel.innerHTML=S.profiles.map(p=>`<option value="${p.id}"${p.id===S.active?' selected':''}>${p.name}</option>`).join('');}
+}
+
+// ════════════════════════════════════════════════
+//  MARKET
+// ════════════════════════════════════════════════
+function renderMarket(){
+  setH('mkt-body',FOREX_MKT.map(m=>`<div class="mkt-row">
+    <div><div class="mkt-sym">${m.sym}</div><div class="mkt-name">${m.type==='forex'?'Forex':'Crypto'}</div></div>
+    <div><div class="mkt-price">${m.price.toLocaleString('en-US',{minimumFractionDigits:m.sym.includes('BTC')?0:2,maximumFractionDigits:m.sym.includes('BTC')?0:m.sym.includes('/')?4:2})}</div>
+    <div class="mkt-chg ${m.chg>=0?'pos':'neg'}">${m.chg>=0?'+':''}${m.chg}%</div></div>
+  </div>`).join(''));
+}
+
+function renderRecent(){
+  const prof=getP();const el=$('recent-body');if(!el)return;
+  const r=(prof?.trades||[]).slice(0,6);
+  el.innerHTML=!r.length?`<div class="empty-state" style="padding:20px;">${tx().noRecent}</div>`:
+  r.map(tr=>`<div class="recent-row">
+    <div><div style="font-size:.76rem;font-weight:700;">${tr.asset}</div>
+    <div style="font-size:.55rem;color:var(--t2);font-family:'JetBrains Mono',monospace;">${tr.date} · ${tr.session||'—'}</div></div>
+    <div style="text-align:right;"><div class="${tr.pnl>=0?'ppos':'pneg'}" style="font-size:.78rem;">${fmtM(tr.pnl)}</div>
+    <span class="badge b-${tr.dir==='long'?'long':'short'}" style="font-size:.5rem;">${tr.dir==='long'?'B':'S'}</span>
+    ${tr.market?`<span class="badge b-${tr.market}" style="font-size:.5rem;margin-left:2px;">${tr.market==='forex'?'FX':'CR'}</span>`:''}
+    </div></div>`).join('');
+}
+
+// ════════════════════════════════════════════════
+//  TOPBAR
+// ════════════════════════════════════════════════
+function renderTopbar(){
+  const prof=getP(),st=getStats(prof),t=tx();
+  $('tb-chips').innerHTML=[
+    {l:'📈 '+t.monthlyPnl,v:fmtM(st.dpnl||0),c:(st.dpnl||0)>=0?'var(--grn)':'var(--red)',s:isRtl()?'هذا الشهر':'This month'},
+    {l:'⚡ '+t.profitFactor,v:st.pf||'0.00',c:'var(--t1)',s:'Gross P / L'},
+    {l:'🎯 '+t.winRate,v:st.wr||'0%',c:'var(--t1)',s:isRtl()?'كل الوقت':'All time'},
+    {l:'💹 '+t.avgWL,v:fmtA(st.avgW||0)+' / '+fmtA(st.avgL||0),c:'var(--t1)',s:''},
+  ].map(c=>`<div class="tb-chip"><div class="tb-chip-label">${c.l}</div><div class="tb-chip-val" style="color:${c.c}">${c.v}</div><div class="tb-chip-sub">${c.s}</div></div>`).join('');
+  setT('tb-settings',t.settings);
+}
+
+// ════════════════════════════════════════════════
+//  SIDEBAR
+// ════════════════════════════════════════════════
+function renderSidebar(){
+  const t=tx(),prof=getP(),st=getStats(prof);
+  const pages=[
+    {id:'dashboard',icon:'⊞',lbl:t.dashboard},
+    {id:'log',icon:'≡',lbl:t.log},
+    {id:'addtrade',icon:'＋',lbl:t.addtrade},
+    {id:'notebook',icon:'📓',lbl:t.notebook},
+    {id:'ai',icon:'🤖',lbl:t.ai},
+    {id:'accounts',icon:'◑',lbl:t.accounts},
+  ];
+  $('sb-nav').innerHTML=pages.map(p=>`<div class="nav-item${curPage===p.id?' active':''}" onclick="goTo('${p.id}')"><span class="nav-icon">${p.icon}</span><span>${p.lbl}</span></div>`).join('');
+  setT('sb-sub',t.sbSub);setT('sb-menu-lbl',t.menuLbl);
+  setT('theme-lbl',S.dark?t.lightMode:t.darkMode);
+  setT('lang-lbl',S.lang==='en'?t.arabic:t.english);
+  // Prof chip
+  setT('prof-chip-name',prof?.name||'—');setT('prof-chip-cap',fmtA(prof?.capital||0));
+  $('prof-av').textContent=(prof?.name||'A')[0].toUpperCase();
+}
+
+// ════════════════════════════════════════════════
+//  WARN
+// ════════════════════════════════════════════════
+function renderWarn(){
+  const warn=getWarn(getP());
+  ['warn-d','warn-l'].forEach((id,i)=>{
+    const el=$(id);if(!el)return;
+    const tid=i===0?'warn-d-t':'warn-l-t';
+    if(warn){el.classList.add('on');setT(tid,warn);}else el.classList.remove('on');
+  });
+}
+
+// ════════════════════════════════════════════════
+//  LOG PAGE
+// ════════════════════════════════════════════════
+let logFilt='all';
+function renderLogPage(){
+  const prof=getP(),st=getStats(prof),t=tx();
+  setT('lbl-log-title',t.logTitle);setT('lbl-log-add',t.logAdd);
+  const stats=[
+    {l:t.todayPnl,v:fmtM(st.dpnl||0),c:(st.dpnl||0)>=0?'var(--grn)':'var(--red)'},
+    {l:t.totalPnl,v:fmtM(st.tpnl||0),c:(st.tpnl||0)>=0?'var(--grn)':'var(--red)'},
+    {l:t.winRate,v:st.wr||'0%',c:'var(--gold)'},
+    {l:t.profitFactor,v:st.pf||'0',c:'var(--blue)'},
+    {l:t.bestTrade,v:fmtA(st.best||0),c:'var(--grn)'},
+    {l:t.drawdown,v:fmtA(st.tl||0),c:'var(--red)'},
+  ];
+  $('log-stats').innerHTML=stats.map(s=>`<div class="stat-card"><div class="stat-card-label">${s.l}</div><div class="stat-card-val" style="color:${s.c}">${s.v}</div></div>`).join('');
+  const dl=st.dpPct||0,tl=st.tpPct||0;
+  setT('lbl-dl',`${t.dlLbl} (${prof?.dailyPct||5}%)`);setT('lbl-tl',`${t.tlLbl} (${prof?.totalPct||10}%)`);
+  setT('dl-pct',Math.round(dl)+'%');setT('tl-pct',Math.round(tl)+'%');
+  $('dl-fill').style.width=dl+'%';$('dl-fill').style.background=dl>=80?'var(--red)':dl>=50?'var(--gold)':'var(--grn)';
+  $('tl-fill').style.width=tl+'%';$('tl-fill').style.background=tl>=80?'var(--red)':tl>=50?'var(--gold)':'var(--grn)';
+  setT('dl-used',t.used+': '+fmtA(st.dl||0));setT('dl-lim',t.limit+': '+fmtA(st.dayLimit||0));
+  setT('tl-used',t.used+': '+fmtA(st.tlo||0));setT('tl-lim',t.limit+': '+fmtA(st.totLimit||0));
+  const filters=[['all',t.all],['today',t.today2],['win',t.wins],['loss',t.losses],['open',t.open],['forex',t.forex],['crypto',t.crypto]];
+  $('log-filters').innerHTML=filters.map(([k,v])=>`<button class="fpill${logFilt===k?' on':''}" onclick="setLogFilt('${k}')">${v}</button>`).join('');
+  renderLogTable();
+}
+function setLogFilt(f){logFilt=f;renderLogPage();}
+function renderLogTable(){
+  const prof=getP(),t=tx();
+  let list=prof?.trades||[];
+  if(logFilt==='today')list=list.filter(t=>t.date===todayStr());
+  else if(logFilt==='win')list=list.filter(t=>t.status==='win');
+  else if(logFilt==='loss')list=list.filter(t=>t.status==='loss');
+  else if(logFilt==='open')list=list.filter(t=>t.status==='open');
+  else if(logFilt==='forex')list=list.filter(t=>t.market==='forex');
+  else if(logFilt==='crypto')list=list.filter(t=>t.market==='crypto');
+  setT('log-count',list.length+' trades');
+  const hs=[t.lf_date,t.lf_time,t.lf_pair,t.lf_mkt,t.lf_dir,t.lf_entry,'SL','TP1',t.lf_lots,t.lf_status,'P&L','R:R',t.lf_strat,'ICT','💫','📊',t.lf_psych,''];
+  $('log-thead').innerHTML='<tr>'+hs.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  const ei={Calm:'😌',Confident:'💪',Anxious:'😰',FOMO:'😤',Revenge:'😡',Tired:'😴',Overconfident:'🤯'};
+  const sb=s=>s==='win'?'b-win':s==='loss'?'b-loss':s==='breakeven'?'b-be':'b-open';
+  const sl=s=>({win:t.winS,loss:t.lossS,breakeven:t.beS,open:t.openS})[s]||s;
+  const rrc=rr=>{if(!rr||rr==='—')return'var(--t2)';const n=+rr.split(':')[1];return n>=2?'var(--grn)':n>=1?'var(--gold)':'var(--red)';};
+  if(!list.length){$('log-tbody').innerHTML=`<tr><td colspan="18"><div class="empty-state"><div class="empty-state-icon">📋</div>${t.noTrades}</div></td></tr>`;return;}
+  $('log-tbody').innerHTML=list.map((tr,i)=>`<tr style="animation:fadeUp .3s ${i*.015}s both">
+    <td style="font-family:'JetBrains Mono',monospace;font-size:.7rem;">${tr.date}</td>
+    <td style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--t2)">${tr.time||'—'}</td>
+    <td><strong style="color:var(--blue)">${tr.asset}</strong></td>
+    <td><span class="badge b-${tr.market||'forex'}" style="font-size:.52rem;">${tr.market==='crypto'?'Crypto':'Forex'}</span></td>
+    <td><span class="badge b-${tr.dir==='long'?'long':'short'}">${tr.dir==='long'?t.buy:t.sell}</span></td>
+    <td style="font-family:'JetBrains Mono',monospace;font-size:.72rem;">${tr.entry||'—'}</td>
+    <td style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--red)">${tr.sl||'—'}</td>
+    <td style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grn)">${tr.tp1||'—'}</td>
+    <td style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--t2)">${tr.size?tr.size+'L':'—'}</td>
+    <td><span class="badge ${sb(tr.status)}">${sl(tr.status)}</span></td>
+    <td class="${tr.pnl>0?'ppos':tr.pnl<0?'pneg':''}">${tr.pnl?fmtM(tr.pnl):'—'}</td>
+    <td style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:${rrc(tr.rr)}">${tr.rr||'—'}</td>
+    <td style="font-size:.7rem;color:var(--t2);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${tr.strategy||'—'}</td>
+    <td style="max-width:90px;">${(tr.ictConcepts||[]).slice(0,2).map(c=>`<span style="display:inline-block;padding:1px 4px;background:var(--purplebg);color:var(--purple);border-radius:4px;font-size:.46rem;white-space:nowrap;margin:1px;">${c.split('(')[0].trim()}</span>`).join('')||'—'}</td>
+    <td style="font-size:.68rem;color:var(--t2)">${tr.tf||'—'}</td>
+    <td style="font-size:.68rem;color:var(--t2);font-family:'JetBrains Mono',monospace">${tr.confidence?tr.confidence+'/10':'—'}</td>
+    <td>${ei[tr.emotion]||'😌'}</td>
+    <td><button class="del-btn" onclick="delTrade('${prof.id}','${tr.id}')">✕</button></td>
+  </tr>`).join('');
+}
+
+// ════════════════════════════════════════════════
+//  NOTEBOOK
+// ════════════════════════════════════════════════
+let selNote=null;
+function newNote(){
+  const n={id:Date.now().toString(),date:todayStr(),title:'',tags:[],body:''};
+  S.notes.unshift(n);selNote=n.id;save();renderNb();
+  $('nb-ed-title')?.focus();
+}
+function saveNote(){
+  const n=S.notes.find(x=>x.id===selNote);if(!n)return;
+  n.title=$('nb-ed-title')?.value||'Untitled';
+  n.body=$('nb-ed-body')?.value||'';
+  n.tags=($('nb-ed-tags')?.value||'').match(/#\w+/g)||[];
+  n.updated=todayStr();save();renderNbList();
+}
+function deleteNote(){
+  if(!selNote||!confirm(isRtl()?'حذف هذه الملاحظة؟':'Delete this note?'))return;
+  S.notes=S.notes.filter(n=>n.id!==selNote);selNote=null;save();renderNb();
+}
+function selectNote(id){
+  selNote=id;const n=S.notes.find(x=>x.id===id);if(!n)return;
+  if($('nb-ed-title'))$('nb-ed-title').value=n.title;
+  if($('nb-ed-body'))$('nb-ed-body').value=n.body;
+  if($('nb-ed-tags'))$('nb-ed-tags').value=n.tags.join(' ');
+  if($('nb-ed-date'))$('nb-ed-date').textContent=n.date;
+  // Day PnL
+  const prof=getP(),dt=n.date;
+  const dayTrades=(prof?.trades||[]).filter(t=>t.date===dt&&t.status!=='open');
+  const dp=dayTrades.reduce((s,t)=>s+t.pnl,0);
+  const pnlEl=$('nb-day-pnl');if(pnlEl){
+    pnlEl.textContent=dp?fmtM(dp):'';
+    pnlEl.style.background=dp>0?'var(--grnbg)':dp<0?'var(--redbg)':'transparent';
+    pnlEl.style.color=dp>0?'var(--grn)':dp<0?'var(--red)':'var(--t2)';
+  }
+  updateCharCount();renderNbList();
+}
+function updateCharCount(){
+  const v=$('nb-ed-body')?.value||'';
+  setT('nb-char-count',v.length+' chars');
+}
+function renderNbList(){
+  const q=($('nb-search')?.value||'').toLowerCase();
+  const list=S.notes.filter(n=>!q||n.title.toLowerCase().includes(q)||n.body.toLowerCase().includes(q)||n.tags.some(t=>t.includes(q)));
+  $('nb-list').innerHTML=list.map(n=>`<div class="nb-item${n.id===selNote?' sel':''}" onclick="selectNote('${n.id}')">
+    <div class="nb-item-date">${n.date}${n.updated&&n.updated!==n.date?' · edited':''}</div>
+    <div class="nb-item-title">${n.title||'Untitled'}</div>
+    <div class="nb-tags">${n.tags.map(tag=>`<span class="nb-tag">${tag}</span>`).join('')}</div>
+  </div>`).join('')||`<div class="empty-state">${tx().noTrades}</div>`;
+}
+function renderNb(){renderNbList();if(selNote)selectNote(selNote);else{if($('nb-ed-title'))$('nb-ed-title').value='';if($('nb-ed-body'))$('nb-ed-body').value='';if($('nb-ed-tags'))$('nb-ed-tags').value='';setT('nb-char-count','');}}
+// Auto-save & char count
+setInterval(()=>{if(selNote)saveNote();},30000);
+
+// ════════════════════════════════════════════════
+//  AI CHAT
+// ════════════════════════════════════════════════
+function buildContext(){
+  const prof=getP();if(!prof||!prof.trades.length)return'No trades logged.';
+  const st=getStats(prof);
+  const cl=prof.trades.filter(t=>t.status!=='open');
+  const ict={};const cls={};
+  cl.forEach(t=>{(t.ictConcepts||[]).forEach(c=>{ict[c]=(ict[c]||0)+1;});(t.classicIndicators||[]).forEach(c=>{cls[c]=(cls[c]||0)+1;});});
+  const sessions={};const emotions={};
+  cl.forEach(t=>{if(t.session){sessions[t.session]=(sessions[t.session]||0)+1;}if(t.emotion){emotions[t.emotion]=(emotions[t.emotion]||0)+1;}});
+  const forex=cl.filter(t=>t.market==='forex');const crypto=cl.filter(t=>t.market==='crypto');
+  const fxPnl=forex.reduce((s,t)=>s+t.pnl,0);const crPnl=crypto.reduce((s,t)=>s+t.pnl,0);
+  return`PROFILE: ${prof.name} | Capital: ${fmtA(prof.capital)} | Risk/Trade: ${fmtA(prof.capital*.02)} (2%)
+OVERALL: WinRate: ${st.wr} | PF: ${st.pf} | TotalPnL: ${fmtM(st.tpnl)} | Drawdown: ${fmtA(st.tl)} | AvgWin: ${fmtA(st.avgW)} | AvgLoss: ${fmtA(st.avgL)}
+MARKET SPLIT: Forex(${forex.length} trades, PnL: ${fmtM(fxPnl)}) | Crypto(${crypto.length} trades, PnL: ${fmtM(crPnl)})
+ICT CONCEPTS USED: ${JSON.stringify(ict)}
+CLASSIC INDICATORS: ${JSON.stringify(cls)}
+SESSIONS: ${JSON.stringify(sessions)}
+PSYCHOLOGY: ${JSON.stringify(emotions)}
+LAST 8 TRADES: ${cl.slice(0,8).map(t=>`${t.date} ${t.asset} ${t.market} ${t.dir} ${t.status} PnL:${fmtM(t.pnl)} R:R:${t.rr} Strategy:${t.strategy||'—'} ICT:${(t.ictConcepts||[]).join(',')} Emotion:${t.emotion||'—'}`).join(' | ')}`;
+}
+
+async function sendMsg(){
+  const inp=$('chat-input'),msg=inp?.value.trim();if(!msg)return;
+  inp.value='';addChatMsg('user',msg);S.chat.push({role:'user',content:msg});
+  const typDiv=addTyping();const ctx=buildContext();
+  const sys=isRtl()?
+`أنت NQTRT AI، مدرب تداول متخصص في الفوركس والكريبتو ومفاهيم ICT (الأموال الذكية). لديك خبرة في:
+- مفاهيم ICT: Order Blocks, FVG, BOS, CHoCH, Liquidity, Killzones
+- الفوركس والكريبتو
+- تحليل الأداء النفسي للمتداولين
+بيانات المتداول: ${ctx}
+قدم تحليلاً مختصراً ومفيداً وعملياً بالعربية. ركز على نقاط محددة قابلة للتطبيق.`:
+`You are NQTRT AI, a professional trading coach specialized in Forex, Crypto, and ICT (Smart Money Concepts). You have deep expertise in:
+- ICT concepts: Order Blocks, FVG, BOS/CHoCH, Liquidity sweeps, Killzones, Premium/Discount
+- Forex and Crypto markets
+- Trading psychology analysis
+Trader data: ${ctx}
+Provide concise, actionable insights. Focus on specific, practical improvements. Max 180 words.`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,system:sys,messages:S.chat.slice(-10)})
+    });
+    const data=await res.json();typDiv.remove();
+    const reply=data.content?.map(c=>c.text).join('')||'Error getting response.';
+    addChatMsg('ai',reply);S.chat.push({role:'assistant',content:reply});save();
+  }catch{
+    typDiv.remove();addChatMsg('ai',isRtl()?'خطأ في الاتصال بـ AI. تحقق من اتصالك.':'Connection error. Please try again.');
+  }
+}
+function addChatMsg(role,text){
+  const w=$('chat-msgs');const d=document.createElement('div');d.className='msg '+role;
+  d.innerHTML=`<div class="msg-av ${role}">${role==='ai'?'🤖':'👤'}</div><div class="msg-bubble ${role}">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>`;
+  w.appendChild(d);w.scrollTop=w.scrollHeight;return d;
+}
+function addTyping(){
+  const d=addChatMsg('ai','<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>');return d;
+}
+function clearChat(){S.chat=[];$('chat-msgs').innerHTML='';save();showAIWelcome();}
+function showAIWelcome(){const t=tx();addChatMsg('ai',t.aiWelcome);}
+function sendPreset(msg){if($('chat-input'))$('chat-input').value=msg;sendMsg();}
+function renderAI(){
+  const t=tx();setT('lbl-ai-title',t.aiTitle);setT('lbl-ai-clear',t.aiClear);setT('ai-name',t.aiTitle);setT('ai-sub',t.aiSub);setT('lbl-quick-prompts',t.quickPrompts);
+  $('presets-body').innerHTML=t.aiPresets.map((p,i)=>`<button class="preset-btn" onclick="sendPreset('${p.replace(/'/g,"\\'")}')"><span class="preset-icon">${p.slice(0,2)}</span>${p.slice(3)}</button>`).join('');
+  if(!$('chat-msgs')?.children.length)showAIWelcome();
+}
+
+// ════════════════════════════════════════════════
+//  ACCOUNTS PAGE
+// ════════════════════════════════════════════════
+function renderAccPage(){
+  const t=tx();setT('lbl-acc-title',t.accTitle);setT('lbl-acc-new',t.accNew);
+  $('accs-grid').innerHTML=S.profiles.map(prof=>{
+    const st=getStats(prof),sc=calcScore(prof);
+    return`<div class="acc-card${prof.id===S.active?' active':''}" onclick="switchProfile('${prof.id}')">
+      ${prof.id===S.active?`<div class="acc-active-badge">${t.active}</div>`:''}
+      <div class="acc-name">${prof.name}</div>
+      <div class="acc-cap">${fmtA(prof.capital)}</div>
+      <div class="acc-limits">
+        <div class="acc-lim"><div class="acc-lim-l">DAILY LIMIT</div><div class="acc-lim-v" style="color:var(--gold)">${prof.dailyPct}% = ${fmtA(prof.capital*prof.dailyPct/100)}</div></div>
+        <div class="acc-lim"><div class="acc-lim-l">TOTAL LIMIT</div><div class="acc-lim-v" style="color:var(--red)">${prof.totalPct}% = ${fmtA(prof.capital*prof.totalPct/100)}</div></div>
+        <div class="acc-lim"><div class="acc-lim-l">RISK/TRADE</div><div class="acc-lim-v" style="color:var(--grn)">${fmtA(prof.capital*.02)}</div></div>
+        <div class="acc-lim"><div class="acc-lim-l">NQTRT SCORE</div><div class="acc-lim-v" style="color:var(--blue)">${sc}/100</div></div>
+        <div class="acc-lim" style="grid-column:1/-1"><div class="acc-lim-l">RECORD</div><div class="acc-lim-v">${st.totalTrades} trades · ${st.w}W / ${st.l}L · ${st.wr} WR</div></div>
+      </div>
+      <div class="acc-actions">
+        <button class="btn sm" onclick="event.stopPropagation();openModal('edit-profile',${JSON.stringify(prof).replace(/"/g,'&quot;')})">${t.edit}</button>
+        ${S.profiles.length>1?`<button class="btn sm" style="color:var(--red);border-color:var(--redborder)" onclick="event.stopPropagation();openModal('del-profile',${JSON.stringify({id:prof.id,name:prof.name}).replace(/"/g,'&quot;')})">${t.del}</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════
+//  FORM LABELS
+// ════════════════════════════════════════════════
+function renderFormLabels(){
+  const t=tx();
+  const m={
+    'fs1':t.fs1,'fs2':t.fs2,'fs3':t.fs3,'fs4':t.fs4,'fs5':t.fs5,
+    'lf-date':t.lf_date,'lf-time':t.lf_time,'lf-pair':t.lf_pair,'lf-mkt':t.lf_mkt,'lf-sess':t.lf_sess,
+    'lf-dir':t.lf_dir,'lf-tf':t.lf_tf,'lf-psych':t.lf_psych,'lf-status':t.lf_status,
+    'lf-entry':t.lf_entry,'lf-sl':t.lf_sl,'lf-tp1':t.lf_tp1,'lf-tp2':t.lf_tp2,
+    'lf-preset':t.lf_preset,'lf-pip':t.lf_pip,'lf-ps':t.lf_ps,'lf-lots':t.lf_lots,
+    'll-sug':t.ll_sug,'ll-risk':t.ll_risk,'ll-rr':t.ll_rr,'ll-sl':t.ll_sl,
+    'lf-pnl':t.lf_pnl,'lf-strat':t.lf_strat,'lf-conf':t.lf_conf,
+    'lf-notes':t.lf_notes,'lf-review':t.lf_review,
+    'lbl-submit':t.submitTrade,'lbl-at-title':t.logATrade,'lbl-back':t.back,'lbl-add':t.addTrade,
+  };
+  Object.entries(m).forEach(([id,v])=>setT(id,v));
+  $('btn-long').textContent=t.buy;$('btn-short').textContent=t.sell;
+  if($('lr-risk'))$('lr-risk').textContent=fmtA((getP()?.capital||25000)*.02)+' (2%)';
+  renderIndicatorTags();
+}
+
+// ════════════════════════════════════════════════
+//  THEME & LANG
+// ════════════════════════════════════════════════
+function toggleTheme(){S.dark=!S.dark;save();document.body.classList.toggle('light',!S.dark);setT('theme-lbl',S.dark?tx().lightMode:tx().darkMode);}
+function toggleLang(){S.lang=S.lang==='en'?'ar':'en';save();document.documentElement.lang=S.lang;document.documentElement.dir=isRtl()?'rtl':'ltr';document.body.className=(isRtl()?'rtl ':'')+(S.dark?'':'light');renderAll();}
+
+// ════════════════════════════════════════════════
+//  RIPPLE
+// ════════════════════════════════════════════════
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,.nav-item,.acc-card,.fpill,.nb-item,.cal-cell,.preset-btn,.mkt-row');
+  if(!el)return;
+  const r=document.createElement('span');r.className='ripple';
+  const rect=el.getBoundingClientRect();const sz=Math.max(rect.width,rect.height)*1.5;
+  r.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-rect.left-sz/2}px;top:${e.clientY-rect.top-sz/2}px;position:absolute;`;
+  el.style.position='relative';el.style.overflow='hidden';el.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+});
+
+// ════════════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════════════
+let curPage='dashboard';
+function goTo(page){
+  curPage=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $('page-'+page)?.classList.add('active');
+  $('content').scrollTop=0;
+  renderSidebar();renderPageContent();
+  if(page==='addtrade'){$('f-date').value=todayStr();$('f-time').value=nowTime();setDir('long');selICT=new Set();selClassic=new Set();calcLot();}
+  if(page==='ai'&&!$('chat-msgs')?.children.length)showAIWelcome();
+}
+
+function renderPageContent(){
+  if(curPage==='dashboard'){renderTodayWidget();renderCal();renderScore();renderMarket();renderRecent();renderEquity();renderDist();}
+  else if(curPage==='log')renderLogPage();
+  else if(curPage==='addtrade')renderFormLabels();
+  else if(curPage==='notebook')renderNb();
+  else if(curPage==='ai')renderAI();
+  else if(curPage==='accounts')renderAccPage();
+}
+
+// ════════════════════════════════════════════════
+//  RENDER ALL
+// ════════════════════════════════════════════════
+function renderAll(){
+  document.body.className=(isRtl()?'rtl ':'')+(S.dark?'':'light');
+  document.documentElement.lang=S.lang;document.documentElement.dir=isRtl()?'rtl':'ltr';
+  renderSidebar();renderTopbar();renderWarn();renderPageContent();
+}
+
+// ════════════════════════════════════════════════
+//  PWA — SERVICE WORKER REGISTRATION
+// ════════════════════════════════════════════════
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('NQTRT SW registered:', reg.scope))
+      .catch(err => console.log('SW registration failed:', err));
+  });
+}
+
+// PWA Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install banner after 3 seconds if not installed
+  setTimeout(() => {
+    if (deferredPrompt) showInstallBanner();
+  }, 3000);
+});
+
+function showInstallBanner() {
+  const lang = S.lang;
+  const msg = lang === 'ar'
+    ? '📱 ثبّت NQTRT كتطبيق على هاتفك!'
+    : '📱 Install NQTRT as an app on your phone!';
+  const btnTxt = lang === 'ar' ? 'تثبيت' : 'Install';
+
+  const banner = document.createElement('div');
+  banner.id = 'install-banner';
+  banner.style.cssText = `
+    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+    background:#ef233c;color:#fff;padding:12px 20px;border-radius:12px;
+    display:flex;align-items:center;gap:12px;z-index:9999;
+    box-shadow:0 8px 32px rgba(239,35,60,.4);font-family:Inter,sans-serif;
+    font-size:13px;font-weight:600;max-width:90vw;animation:fadeUp .4s ease;
+  `;
+  banner.innerHTML = `<span>${msg}</span>
+    <button onclick="installApp()" style="background:#fff;color:#ef233c;border:none;padding:6px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px;">${btnTxt}</button>
+    <button onclick="this.parentElement.remove()" style="background:transparent;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:1rem;padding:0 4px;">✕</button>`;
+  document.body.appendChild(banner);
+}
+
+async function installApp() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  const banner = document.getElementById('install-banner');
+  if (banner) banner.remove();
+}
+
+window.addEventListener('appinstalled', () => {
+  const banner = document.getElementById('install-banner');
+  if (banner) banner.remove();
+  deferredPrompt = null;
+});
+
+// ════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════
+if(!S.dark)document.body.classList.add('light');
+document.body.dir=isRtl()?'rtl':'ltr';
+if(isRtl())document.body.classList.add('rtl');
+renderAll();
+// Notebook textarea events
+document.addEventListener('input',e=>{if(e.target.id==='nb-ed-body')updateCharCount();});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='s'&&curPage==='notebook'){e.preventDefault();saveNote();}});
+</script>
+</body>
+</html>
